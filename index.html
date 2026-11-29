@@ -279,6 +279,17 @@
 
     .divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
 
+    .intro-mode-note {
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      background: rgba(200,255,0,0.10);
+      border: 1px solid rgba(200,255,0,0.25);
+      border-radius: 12px;
+      color: var(--lime);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
     .stat-row {
       display: flex; align-items: center; gap: 12px;
     }
@@ -431,6 +442,11 @@
       cursor: pointer;
       position: relative;
       user-select: none;
+    }
+
+    .h-strip:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
     }
 
     .h-handle {
@@ -942,7 +958,7 @@
     <span class="logo-name">ToonTones</span>
   </div>
   <div class="nav-right">
-    <button class="btn-pill accent" onclick="startGame()">▶ <span class="btn-text">Play Now</span></button>
+    <button class="btn-pill accent" id="btnNavPlay" aria-label="Play Now" onclick="startGame()">▶ <span class="btn-text">Play Now</span></button>
     <button class="btn-ghost" id="soundBtn" title="Toggle sound">🔊</button>
     <button class="btn-ghost" title="About" onclick="document.getElementById('helpModal').classList.add('open')">?</button>
   </div>
@@ -971,12 +987,13 @@
 
         <hr class="divider" />
 
+        <p class="intro-mode-note" id="introModeNote" hidden></p>
         <div class="stat-row">
           <div class="mode-chip">
             <div class="mode-dot"></div>
             <div>
-              <span>Classic</span>
-              <small>∞ replays</small>
+              <span id="introModeName">Classic</span>
+              <small id="introModeDetail">∞ replays</small>
             </div>
           </div>
 
@@ -997,7 +1014,7 @@
             </div>
           </div>
 
-          <button class="btn-play" id="btnStart">
+          <button class="btn-play" id="btnStart" aria-label="Play Now">
             <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
@@ -1027,32 +1044,32 @@
         </div>
 
         <!-- Picker panel -->
-        <div class="picker-panel">
+        <div class="picker-panel" id="pickerPanel">
           <!-- Hue -->
           <div class="slider-row">
             <span class="slider-tag">H</span>
-            <div class="h-strip strip-hue" id="hueStrip">
+            <div class="h-strip strip-hue" id="hueStrip" role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" aria-valuenow="180">
               <div class="h-handle" id="hueHandle" style="left:50%"></div>
             </div>
           </div>
           <!-- Sat -->
           <div class="slider-row">
             <span class="slider-tag">S</span>
-            <div class="h-strip" id="satStrip">
+            <div class="h-strip" id="satStrip" role="slider" tabindex="0" aria-label="Saturation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
               <div class="h-handle" id="satHandle" style="left:80%"></div>
             </div>
           </div>
           <!-- Light -->
           <div class="slider-row">
             <span class="slider-tag">L</span>
-            <div class="h-strip" id="lightStrip">
+            <div class="h-strip" id="lightStrip" role="slider" tabindex="0" aria-label="Lightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
               <div class="h-handle" id="lightHandle" style="left:50%"></div>
             </div>
           </div>
 
           <div class="picker-bottom">
             <div class="selected-swatch" id="selectedSwatch"></div>
-            <button class="btn-help-sm" id="btnHelp">?</button>
+            <button class="btn-help-sm" id="btnHelp" aria-label="How to play">?</button>
             <button class="btn-lock" id="btnConfirm">
               Lock it in ✓
             </button>
@@ -1075,7 +1092,7 @@
           </div>
           <div class="fb-score-num" id="fbScoreNum">0.0</div>
           <div class="fb-score-denom">out of 10</div>
-          <button class="btn-continue" id="btnNext">
+          <button class="btn-continue" id="btnNext" aria-describedby="fbScoreNum fbScoreDenom">
             Next shade →
           </button>
         </div>
@@ -1134,13 +1151,13 @@
 <!-- ===== SEO CONTENT ===== -->
 <section style="max-width:780px;margin:0 auto;padding:8px 24px 56px;color:rgba(255,255,255,0.82);line-height:1.7;font-size:0.98rem;">
   <h2 style="font-size:1.6rem;font-weight:900;letter-spacing:-0.5px;color:#fff;margin:0 0 14px;">About the ToonTones Color Memory Game</h2>
-  <p style="margin:0 0 16px;">ToonTones is a free <strong>color memory game</strong> that doubles as a quick <a href="/color-memory-test/" title="Color memory test — how good is your color recall" style="color:#00e5ff;">color memory test</a>. You study a target shade for a few seconds, it disappears, and you rebuild it from memory using hue, saturation, and lightness sliders. Every round is scored from 0 to 10 so you can see exactly how sharp your color recall is — no signup, no download, instant play in any browser.</p>
+  <p style="margin:0 0 16px;">ToonTones is a free <strong>color memory game</strong> that doubles as a quick <a href="/color-memory-test/" title="Color memory test — how good is your color recall" style="color:#00e5ff;">color memory test</a>. You study a target shade and match it using hue, saturation, and lightness sliders. Every round is scored from 0 to 10 so you can see exactly how sharp your color recall is — no signup, no download, instant play in any browser.</p>
 
   <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">How the core pages fit together</h3>
-  <p style="margin:0 0 16px;">Unlike games where you just pick the matching swatch, ToonTones makes you reproduce the color yourself. The homepage is the playable round. The <a href="/color-memory-test/" title="Color memory test — how good is your color recall" style="color:#00e5ff;">Color Memory Test</a> page explains the recall side of the game: how well you hold a shade after it disappears. The <a href="/color-accuracy-test/" title="Color accuracy test with HSL sliders" style="color:#00e5ff;">Color Accuracy Test</a> page explains the scoring side: how precisely your final HSL match lands. If you prefer side-by-side visual scanning instead of hidden-shade recall, use the <a href="/odd-color-out/" title="Odd color out game on ToonTones" style="color:#00e5ff;">Odd Color Out</a> guide.</p>
+  <p style="margin:0 0 16px;">Unlike games where you just pick the matching swatch, ToonTones makes you reproduce the color yourself. The homepage is the playable round. The <a href="/color-memory-test/" title="Color memory test — how good is your color recall" style="color:#00e5ff;">Color Memory Test</a> page explains how to practice recalling a shade after it disappears. The <a href="/color-accuracy-test/" title="Color accuracy test with HSL sliders" style="color:#00e5ff;">Color Accuracy Test</a> page explains the scoring side: how precisely your final HSL match lands. If you prefer side-by-side visual scanning instead of hidden-shade recall, use the <a href="/odd-color-out/" title="Odd color out game on ToonTones" style="color:#00e5ff;">Odd Color Out</a> guide.</p>
 
   <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">Classic, Daily Challenge &amp; Tone Legends</h3>
-  <p style="margin:0 0 16px;">Play <strong>Classic</strong> mode for unlimited replays, take the <a href="/daily-color-challenge/" title="Daily color challenge on ToonTones" style="color:#00e5ff;">Daily Color Challenge</a> for one committed attempt a day, or climb the <a href="/tone-legends/" title="Tone Legends game leaderboard on ToonTones" style="color:#00e5ff;">Tone Legends game</a> leaderboard to compare your color memory against other players. Some players search for it as <a href="/tone-legends/" title="Legends tone leaderboard on ToonTones" style="color:#00e5ff;">legends tone</a>; it is the same ToonTones ranking and score-tier page. If you are chasing the rarest scores, the <a href="/top-100-tone-legends/" title="Top 100 Tone Legends leaderboard guide" style="color:#00e5ff;">Top 100 Tone Legends</a> guide explains what the top tier means. If you only want one next step, play here first, then branch into the guide that matches the skill you want to improve.</p>
+  <p style="margin:0 0 16px;">Play <strong>Classic</strong> mode for unlimited replays, take the <a href="/daily-color-challenge/" title="Daily color challenge on ToonTones" style="color:#00e5ff;">Daily Color Challenge</a> for a shared set that resets at 00:00 UTC, or climb the <a href="/tone-legends/" title="Tone Legends game leaderboard on ToonTones" style="color:#00e5ff;">Tone Legends game</a> leaderboard to compare your color memory against other players. Some players search for it as <a href="/tone-legends/" title="Legends tone leaderboard on ToonTones" style="color:#00e5ff;">legends tone</a>; it is the same ToonTones ranking and score-tier page. If you are chasing the rarest scores, the <a href="/top-100-tone-legends/" title="Top 100 Tone Legends leaderboard guide" style="color:#00e5ff;">Top 100 Tone Legends</a> guide explains what the top tier means. If you only want one next step, play here first, then branch into the guide that matches the skill you want to improve.</p>
 
   <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">Who plays ToonTones</h3>
   <p style="margin:0;">Designers, photographers, and artists use it to sharpen color recall, while everyone else just enjoys a fast, satisfying brain game. Whether you call it a color memory game, a color recall test, or a toon-tone color find game, the goal is the same: get as close to the hidden shade as your eyes can manage.</p>
@@ -1301,7 +1318,21 @@
   // =============================================
   // PICKER UI
   // =============================================
+  const pickerSliders = [
+    { id: 'hueStrip', handleId: 'hueHandle', max: 360, unit: ' degrees', read: () => H, write: value => { H = value; } },
+    { id: 'satStrip', handleId: 'satHandle', max: 100, unit: '%', read: () => S, write: value => { S = value; } },
+    { id: 'lightStrip', handleId: 'lightHandle', max: 100, unit: '%', read: () => L, write: value => { L = value; } },
+  ];
+
   function refreshPicker() {
+    for (const slider of pickerSliders) {
+      const value = slider.read();
+      const strip = document.getElementById(slider.id);
+      strip.setAttribute('aria-valuenow', value);
+      strip.setAttribute('aria-valuetext', value + slider.unit);
+      document.getElementById(slider.handleId).style.left = (value / slider.max * 100).toFixed(1) + '%';
+    }
+
     const hex = hslToHex(H, S, L);
     document.getElementById('selectedSwatch').style.background = hex;
 
@@ -1312,10 +1343,6 @@
       `linear-gradient(to right, hsl(${H},${S}%,0%), hsl(${H},${S}%,50%) 50%, hsl(${H},${S}%,100%))`;
   }
 
-  function setHandleX(id, pct) {
-    document.getElementById(id).style.left = (pct * 100).toFixed(1) + '%';
-  }
-
   function stripPct(stripEl, clientX) {
     const r = stripEl.getBoundingClientRect();
     return Math.max(0, Math.min(1, (clientX - r.left) / r.width));
@@ -1324,25 +1351,47 @@
   function handleMove(e) {
     if (!activeStrip) return;
     const cx = e.touches ? e.touches[0].clientX : e.clientX;
-    const strip = document.getElementById(activeStrip);
-    const p = stripPct(strip, cx);
+    const strip = document.getElementById(activeStrip.id);
+    setPickerValue(activeStrip, Math.round(stripPct(strip, cx) * activeStrip.max));
+  }
 
-    if (activeStrip === 'hueStrip')   { H = Math.round(p * 360); setHandleX('hueHandle', p); }
-    if (activeStrip === 'satStrip')   { S = Math.round(p * 100); setHandleX('satHandle', p); }
-    if (activeStrip === 'lightStrip') { L = Math.round(p * 100); setHandleX('lightHandle', p); }
+  function setPickerValue(slider, value) {
+    slider.write(Math.max(0, Math.min(slider.max, value)));
     refreshPicker();
   }
 
-  ['hueStrip','satStrip','lightStrip'].forEach(id => {
-    const el = document.getElementById(id);
-    const down = e => { activeStrip = id; handleMove(e); e.preventDefault(); };
-    el.addEventListener('mousedown', down);
-    el.addEventListener('touchstart', down, { passive: false });
-  });
+  function handleSliderKey(event, slider) {
+    const value = slider.read();
+    let next;
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowDown': next = value - 1; break;
+      case 'ArrowRight':
+      case 'ArrowUp': next = value + 1; break;
+      case 'Home': next = 0; break;
+      case 'End': next = slider.max; break;
+      default: return;
+    }
+    event.preventDefault();
+    setPickerValue(slider, next);
+  }
+
+  for (const slider of pickerSliders) {
+    const strip = document.getElementById(slider.id);
+    const down = event => {
+      activeStrip = slider;
+      handleMove(event);
+      event.preventDefault();
+    };
+    strip.addEventListener('mousedown', down);
+    strip.addEventListener('touchstart', down, { passive: false });
+    strip.addEventListener('keydown', event => handleSliderKey(event, slider));
+  }
   document.addEventListener('mousemove',  handleMove);
   document.addEventListener('touchmove',  handleMove, { passive: false });
   document.addEventListener('mouseup',    () => activeStrip = null);
   document.addEventListener('touchend',   () => activeStrip = null);
+  document.addEventListener('touchcancel', () => activeStrip = null);
 
   // =============================================
   // SCREEN SWITCHING
@@ -1385,7 +1434,8 @@
 
   function dailySeed() {
     const d = new Date();
-    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    // One shared daily set worldwide, resetting at midnight UTC.
+    return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
   }
 
   function startGame(challengeData = null) {
@@ -1411,9 +1461,6 @@
     round = 0; roundData = [];
     // Reset picker
     H = 180; S = 70; L = 50;
-    setHandleX('hueHandle', 0.5);
-    setHandleX('satHandle', 0.7);
-    setHandleX('lightHandle', 0.5);
     refreshPicker();
     hideFeedback();
 
@@ -1423,7 +1470,7 @@
       banner.textContent = `🎯 Beat ${challengeTargetScore.toFixed(2)} to win!`;
       banner.classList.add('active');
     } else if (isDailyMode) {
-      banner.textContent = `📅 Daily challenge: everyone gets today's same five shades.`;
+      banner.textContent = `📅 Daily challenge: shared five shades · resets at 00:00 UTC.`;
       banner.classList.add('active');
     } else {
       banner.classList.remove('active');
@@ -1438,6 +1485,7 @@
     document.getElementById('targetBg').style.background = c.color;
     document.getElementById('charPill').textContent  = c.name;
     document.getElementById('roundPill').textContent = `${round + 1} / 5`;
+    document.getElementById('hueStrip').focus({ preventScroll: true });
   }
 
   function submitGuess() {
@@ -1469,12 +1517,15 @@
 
     // Prevent mouseup click-through onto the Next button
     const nextBtn = document.getElementById('btnNext');
+    nextBtn.focus({ preventScroll: true });
+    document.getElementById('pickerPanel').inert = true;
     nextBtn.style.pointerEvents = 'none';
     setTimeout(() => { nextBtn.style.pointerEvents = ''; }, 400);
   }
 
   function hideFeedback() {
     document.getElementById('feedbackLayer').classList.remove('show');
+    document.getElementById('pickerPanel').inert = false;
   }
 
   function nextRound() {
@@ -1535,6 +1586,7 @@
       game_mode: isDailyMode ? 'daily' : isChallengeMode ? 'challenge' : 'classic'
     });
     showScreen('screenResult');
+    document.getElementById('btnAgain').focus({ preventScroll: true });
   }
 
   // =============================================
@@ -1864,31 +1916,33 @@
   refreshScores();
   refreshPicker();
 
-  // Auto-start challenge if URL contains challenge params
-  const _challenge = parseChallengeFromURL();
-  if (_challenge) {
-    // Show a brief intro overlay message, then start
-    const btn = document.getElementById('btnStart');
-    btn.textContent = `▶ Beat ${_challenge.score.toFixed(2)}`;
-    const sub = document.querySelector('.scores-mini');
-    if (sub) {
-      const msg = document.createElement('div');
-      msg.style.cssText = 'margin-top:12px;padding:10px 16px;background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.35);border-radius:14px;font-size:13px;font-weight:700;color:#00e5ff;text-align:center;';
-      msg.textContent = `🎯 You've been challenged! Beat a score of ${_challenge.score.toFixed(2)}`;
-      sub.after(msg);
+  function configureIntroMode(name, detail, message, playLabel, mode) {
+    document.getElementById('introModeName').textContent = name;
+    document.getElementById('introModeDetail').textContent = detail;
+    const note = document.getElementById('introModeNote');
+    note.textContent = message;
+    note.hidden = false;
+
+    const play = () => { tone(523, 0.12); startGame(mode); };
+    for (const id of ['btnStart', 'btnNavPlay']) {
+      const button = document.getElementById(id);
+      button.setAttribute('aria-label', playLabel);
+      button.onclick = play;
     }
-    btn.onclick = () => { tone(523, 0.12); startGame(_challenge); };
-  } else if (new URLSearchParams(location.search).get('mode') === 'daily') {
-    const btn = document.getElementById('btnStart');
-    btn.textContent = `▶ Play Today's Five Shades`;
-    const sub = document.querySelector('.scores-mini');
-    if (sub) {
-      const msg = document.createElement('div');
-      msg.style.cssText = 'margin-top:12px;padding:10px 16px;background:rgba(200,255,0,0.12);border:1px solid rgba(200,255,0,0.35);border-radius:14px;font-size:13px;font-weight:800;color:#c8ff00;text-align:center;';
-      msg.textContent = `📅 Daily mode is ready: today's same five shades.`;
-      sub.after(msg);
-    }
-    btn.onclick = () => { tone(523, 0.12); startGame({ mode: 'daily' }); };
+  }
+
+  // Shared and daily links keep their mode selection until the visitor starts.
+  const challenge = parseChallengeFromURL();
+  const params = new URLSearchParams(location.search);
+  if (challenge) {
+    const score = challenge.score.toFixed(2);
+    configureIntroMode('Challenge', '5 shades', `Beat ${score} to win this shared challenge.`,
+      `Play challenge to beat ${score}`, challenge);
+  } else if (params.get('mode') === 'daily') {
+    configureIntroMode('Daily', '5 shades', "Play today's five shared shades.",
+      "Play today's five shades", { mode: 'daily' });
+  } else if (params.get('play') === 'classic') {
+    startGame();
   }
 </script>
   <!-- Adsterra Banner 320x50 -->

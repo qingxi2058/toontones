@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Color Accuracy Test Online — Free HSL Color & Colour Matching Game | ToonTones</title>
-  <meta name="description" content="Take a free color or colour accuracy test online. Match hidden shades with HSL sliders, get an instant 0–10 score, and practice color recall in your browser." />
-  <meta property="og:title" content="Color Accuracy Test — Match a Hidden Shade and Get a Score" />
-  <meta property="og:description" content="Recreate colors from memory with HSL sliders, then get an instant 0–10 accuracy score. Five shades, browser play, no signup." />
+  <title>HSL Color Game – Free Color Accuracy Test | ToonTones</title>
+  <meta name="description" content="Play a free HSL color game: study a shade, recreate it with hue, saturation and lightness sliders, and get a 0–10 score across five rounds." />
+  <meta property="og:title" content="HSL Color Game — Test Your Color Accuracy" />
+  <meta property="og:description" content="Play a free HSL color game: study a shade, recreate it with hue, saturation and lightness sliders, and get a 0–10 score across five rounds." />
   <meta property="og:url" content="https://toontones.net/color-accuracy-test/" />
   <meta property="og:type" content="article" />
   <meta property="og:image" content="https://toontones.net/og-image.png" />
@@ -22,52 +22,44 @@
     gtag('config', 'G-N4DFBHWEQE');
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is a color accuracy test?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A color accuracy test measures how closely you can reproduce a target color. ToonTones does this by showing a shade, hiding it, and scoring your HSL slider match from 0 to 10."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is ToonTones a clinical color vision test?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. ToonTones is a browser color memory game and practice test, not a medical or clinical color vision exam."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How can I improve my ToonTones color accuracy score?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Study the target shade for a few seconds, set hue first, then adjust saturation and lightness. Replaying short rounds helps you build better color recall."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is colour accuracy the same as color accuracy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Colour accuracy and color accuracy mean the same thing. ToonTones uses the US spelling in page titles, but the test works the same for players searching with UK spelling."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does this test measure monitor color accuracy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. ToonTones is a personal color matching and color recall test. It can be affected by your screen, but it does not calibrate or certify a monitor."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I play the HSL color game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Select Play the HSL Color Game to start the first round. Use hue, saturation and lightness sliders to recreate each target shade. Lock in each guess and finish five rounds for an average score."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good HSL color game score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ToonTones has no verified average score across all players. A higher score means a closer match under this game’s scoring rule. Compare your own rounds on the same device rather than treating a score as a professional benchmark."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the color accuracy score calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ToonTones converts the chosen color to RGB, calculates a weighted RGB distance from the target, and maps that distance to a 0–10 score with a non-linear curve. The final result is the average of five round scores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this test measure monitor accuracy or color vision?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. ToonTones is a color matching and memory game. It does not calibrate a monitor or provide a medical color vision assessment."
+      }
+    }
+  ]
+}
   </script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -128,6 +120,31 @@
     footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--glass-b); font-size: 13px; color: var(--muted); }
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
+    .page-wrap { max-width: 1040px; }
+    .hero-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+    .hero-layout h1 { font-size: clamp(2rem, 4vw, 3rem); }
+    .hero-layout .hero-sub { margin-bottom: 20px; }
+    .play-note { font-size: .85rem; color: rgba(255,255,255,.68); margin: 12px 0 0; }
+    .game-preview { margin: 0; min-width: 0; }
+    .game-preview img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid var(--glass-b); }
+    figcaption { margin-top: 10px; color: rgba(255,255,255,.68); font-size: .8rem; }
+    .step-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .step { padding: 22px; border: 1px solid var(--glass-b); border-radius: 16px; background: var(--glass); }
+    .step p { margin: 0; }
+    .score-example { border-left: 3px solid var(--lime); padding: 16px 20px; background: var(--glass); border-radius: 0 12px 12px 0; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--lime); outline-offset: 5px; }
+    @media (max-width: 680px) {
+      nav { padding: 12px 18px; }
+      .page-wrap { padding: 28px 20px 48px; }
+      .breadcrumb { margin-bottom: 24px; }
+      .hero-layout, .step-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-layout h1 { letter-spacing: -1px; }
+      .btn-primary { padding: 12px 20px; font-size: 14px; }
+      .game-preview { max-width: 440px; margin: 0 auto; }
+      section { margin-bottom: 40px; }
+      .score-table th, .score-table td { padding: 12px 8px; }
+      .cta-block { padding: 24px 18px; }
+    }
   </style>
 </head>
 <body>
@@ -137,191 +154,87 @@
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/" title="Play ToonTones color memory game">▶ Take the Test</a>
+  <a class="btn-play" href="/?play=classic" title="Play ToonTones color memory game">▶ Play the Game</a>
 </nav>
 
 <div class="page-wrap">
 
   <p class="breadcrumb"><a href="/" title="Play ToonTones color memory game">Home</a> › Color Accuracy Test</p>
 
-  <section>
-    <span class="kicker">Color Accuracy Test</span>
-    <h1>Color Accuracy Test: Match a Hidden Shade and Get a Score</h1>
-    <p class="hero-sub">Take this free color accuracy test in your browser. ToonTones shows you a shade, hides it, then scores how closely you recreate it using HSL sliders — five rounds, instant 0–10 result. This page is about match precision, not side-by-side color comparison.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Start the Free Color Accuracy Test</a>
-    <div class="answer-box">
-      <p><strong>Quick answer:</strong> this is a browser-based color accuracy test for people, not a monitor calibration tool. It also matches the UK spelling <strong>colour accuracy test</strong>: study a shade, recreate it with HSL sliders, and get a 0–10 matching score.</p>
+  <section class="hero-layout" aria-labelledby="page-title">
+    <div>
+      <span class="kicker">Five shades · Three sliders · Your score</span>
+      <h1 id="page-title">HSL Color Game: Test Your Color Accuracy</h1>
+      <p class="hero-sub">How close can you get to a shade you just saw? Recreate it with hue, saturation and lightness sliders, then get a 0–10 color accuracy score across five rounds.</p>
+      <a class="btn-primary" href="/?play=classic">▶ Play the HSL Color Game</a>
+      <p class="play-note">Starts round 1 of 5.<br>Free browser play · No signup or download</p>
+    </div>
+    <figure class="game-preview">
+      <a href="/?play=classic" aria-label="Start the HSL game from this screenshot"><img src="/color-accuracy-test/game-preview.png" width="490" height="470" alt="Screenshot of the ToonTones game with HSL sliders; select to start round one" fetchpriority="high" /></a>
+      <figcaption>Screenshot of the game. Select it to start round one.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="how-to-play">
+    <h2 id="how-to-play">How to play with H, S and L</h2>
+    <div class="step-grid">
+      <div class="step"><h3>1. Study the shade</h3><p>Notice its color family, how vivid it looks and whether it feels light or dark.</p></div>
+      <div class="step"><h3>2. Rebuild your color</h3><p><strong>Hue</strong> picks the color family. <strong>Saturation</strong> sets its intensity. <strong>Lightness</strong> moves it from dark to light.</p></div>
+      <div class="step"><h3>3. Lock it in</h3><p>Compare your guess with the target and see your round score. Finish all five shades for your average.</p></div>
     </div>
   </section>
 
-  <section>
-    <h2>What Is a Color Accuracy Test?</h2>
-    <p>A color accuracy test measures how precisely you can perceive, remember, and reproduce a specific color. Professional color accuracy tests — used in industries like print, fashion, paint manufacturing, and display calibration — are complex, expensive, and require controlled lighting conditions. ToonTones offers a lightweight alternative that anyone can complete for free in a browser.</p>
-    <p>The ToonTones color accuracy test works by showing you a target shade for study, then asking you to recreate it from memory using three HSL sliders. The game measures the difference between your mix and the original in RGB color space and converts that distance into a score between 0 and 10. Five rounds are averaged for a final accuracy reading that gives you a reliable sense of where your color recall sits.</p>
-    <p>While ToonTones is built as a game rather than a clinical instrument, the results are meaningful. Players consistently find that their scores reflect genuine differences in visual precision — designers, painters, and photographers tend to score higher, while players new to working with color start lower and improve quickly with practice.</p>
+  <section aria-labelledby="good-score">
+    <h2 id="good-score">What is a good HSL color game score?</h2>
+    <p>A higher score means a closer match under ToonTones’ scoring rule. We do not have a verified average across all players, so there is no evidence-based “normal” score or professional skill threshold.</p>
+    <p>Use your first complete round as a personal starting point. Compare later attempts on the same device and in similar lighting.</p>
+    <div class="score-example">There is no verified player average yet. Your final score is the mean of your five round scores (0–10).</div>
   </section>
 
-  <section>
-    <h2>Color Accuracy vs Screen Calibration</h2>
-    <p>People search for color accuracy for two different reasons. One group wants to know whether a monitor displays colors correctly. The other wants to test whether their eyes and memory can match a color after seeing it briefly. ToonTones is built for the second use case: personal color recall practice.</p>
-    <p>Your screen still matters. A very warm, cool, dim, or oversaturated display changes how the target shade appears, so your score is best used as a consistent personal benchmark on the same device rather than a lab-grade measurement across different screens.</p>
-    <p>If you need monitor calibration, use dedicated calibration hardware or display test tools. If you want a fast browser-based color accuracy test that measures how closely you can recreate a shade, ToonTones gives you a clear score and repeatable practice loop.</p>
-  </section>
-
-  <section>
-    <h2>A Color Find Game With a Score</h2>
-    <p>If you are looking for a <strong>color find game</strong>, ToonTones gives that search a clear goal: find the hidden shade as closely as possible, then see an exact accuracy score. You are not just picking the nearest swatch from a list. You build the color yourself with hue, saturation, and lightness controls.</p>
-    <p>That makes the test useful for players who enjoy quick browser games and for people who want practical color practice. Each round shows whether your eye missed the hue, made the color too dull, or pushed the shade too light.</p>
-  </section>
-
-  <section>
-    <h2>Color Accuracy Test vs. Color Memory Test vs. Odd Color Out</h2>
-    <p>This page is the precision page in ToonTones. You see a shade, lose it, then get scored on how close your final HSL match is. The <a href="/color-memory-test/" title="Color memory test online">Color Memory Test</a> page explains the recall skill behind that match. The <a href="/odd-color-out/" title="Odd color out game and color difference practice">Odd Color Out</a> page is different again: it keeps all colors visible and trains comparison instead of hidden-shade reconstruction.</p>
-    <p>If your intent is "how accurate was my final match?", stay here. If your intent is "how well do I remember the shade once it disappears?", go to the memory page. If your intent is "can I spot the different tile while all colors stay visible?", use Odd Color Out.</p>
-  </section>
-
-  <section>
-    <h2>Understanding Your Score</h2>
+  <section aria-labelledby="scoring">
+    <h2 id="scoring">How the color accuracy score works</h2>
+    <p>You choose a color with HSL sliders. ToonTones converts that color to RGB and calculates a weighted distance from the target: red, green and blue differences contribute to the result. A non-linear curve maps that distance to a 0–10 score.</p>
     <table class="score-table">
-      <thead>
-        <tr>
-          <th>Score range</th>
-          <th>What it means</th>
-          <th>Typical profile</th>
-        </tr>
-      </thead>
+      <thead><tr><th scope="col">Result</th><th scope="col">Meaning in this game</th></tr></thead>
       <tbody>
-        <tr class="s-perfect">
-          <td>9.5 – 10.0</td>
-          <td>Near-perfect color recall. Your shade was almost indistinguishable from the target.</td>
-          <td>Experienced designers, painters, colorists</td>
-        </tr>
-        <tr class="s-strong">
-          <td>8.0 – 9.4</td>
-          <td>Strong accuracy. Minor drift in saturation or lightness but hue was well-locked.</td>
-          <td>Regular creative practitioners, photographers</td>
-        </tr>
-        <tr class="s-good">
-          <td>6.5 – 7.9</td>
-          <td>Good instincts. Correct color family but some brightness or vividness mismatch.</td>
-          <td>Attentive beginners, visual arts students</td>
-        </tr>
-        <tr class="s-fair">
-          <td>5.0 – 6.4</td>
-          <td>Developing precision. Hue roughly right but saturation or lightness drifted significantly.</td>
-          <td>Most first-time players</td>
-        </tr>
-        <tr class="s-base">
-          <td>0 – 4.9</td>
-          <td>Starting point. The shade landed in a different zone of color space from the target.</td>
-          <td>No prior color training; normal start point</td>
-        </tr>
+        <tr><td>Higher round score</td><td>Your RGB color is closer to the target under the game’s formula.</td></tr>
+        <tr><td>Lower round score</td><td>Your RGB color is farther from the target under the same formula.</td></tr>
+        <tr><td>Final score</td><td>The arithmetic mean of your five round scores.</td></tr>
       </tbody>
     </table>
+    <p class="play-note">H, S and L are controls, not three separately graded scores. This is a game score, not a calibrated ΔE measurement, monitor calibration or medical color vision test.</p>
   </section>
 
   <section>
-    <h2>What Affects Your Color Accuracy Score</h2>
-    <div class="factor-grid">
-      <div class="factor">
-        <div class="icon">🖥️</div>
-        <h3>Screen calibration</h3>
-        <p>An uncalibrated monitor can display target colors that differ from the intended values. For the most reliable test results, use a screen with a neutral white point and reasonable color accuracy.</p>
-      </div>
-      <div class="factor">
-        <div class="icon">💡</div>
-        <h3>Ambient lighting</h3>
-        <p>Bright overhead lighting or strong sunlight hitting your screen will wash out perceived saturation and lightness. A dim environment with consistent neutral light gives the most accurate readings.</p>
-      </div>
-      <div class="factor">
-        <div class="icon">🧠</div>
-        <h3>Visual working memory</h3>
-        <p>The precision with which you can hold a color in working memory before your representation drifts to a more generic version is the core skill being tested. This improves significantly with practice.</p>
-      </div>
-      <div class="factor">
-        <div class="icon">🎨</div>
-        <h3>Prior color training</h3>
-        <p>People who regularly work with color — designers, artists, decorators — tend to have stronger color accuracy because they have developed a finer internal vocabulary for distinguishing shades.</p>
-      </div>
-      <div class="factor">
-        <div class="icon">👁️</div>
-        <h3>Color vision type</h3>
-        <p>Standard color vision allows discrimination of the full visible spectrum. Some forms of color vision deficiency primarily affect red-green discrimination and will systematically lower scores on shades in those ranges.</p>
-      </div>
-      <div class="factor">
-        <div class="icon">⏱️</div>
-        <h3>Time spent studying</h3>
-        <p>Players who rush through the target shade consistently score lower than those who take five or more seconds to study before moving to the sliders. The test rewards deliberate observation.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>How to Improve Your Color Accuracy</h2>
+    <h2>Try this on your next round</h2>
     <div class="tip-list">
-      <div class="tip-item">
-        <div class="num">1</div>
-        <p><strong>Name the color before guessing.</strong> Before touching a slider, say aloud or think: "This is a warm mid-blue, medium saturation, slightly dark." Encoding the color verbally creates a second memory trace that is more stable than pure visual recall alone.</p>
-      </div>
-      <div class="tip-item">
-        <div class="num">2</div>
-        <p><strong>Learn what 50% looks like on each slider.</strong> Spend a session in Classic mode deliberately setting each slider to the midpoint and studying the result. Knowing your reference points makes adjusting from there intuitive rather than guesswork.</p>
-      </div>
-      <div class="tip-item">
-        <div class="num">3</div>
-        <p><strong>Fix hue first, always.</strong> The hue slider positions you in the right color family. Everything else is refinement. Players who jump to saturation or lightness first before hue is settled make larger overall errors.</p>
-      </div>
-      <div class="tip-item">
-        <div class="num">4</div>
-        <p><strong>Expect to overshoot lightness.</strong> Most players guess the lightness slider too high — they make colors lighter than the target. If you are not sure, default to slightly darker than your first instinct and adjust up if needed.</p>
-      </div>
-      <div class="tip-item">
-        <div class="num">5</div>
-        <p><strong>Compare your guess swatch to your memory.</strong> After setting the sliders, look at the live preview and ask whether it matches the target you memorized — not whether it is the "right" color in the abstract. The comparison is between memory and output, not between two abstract ideas of the color.</p>
-      </div>
-      <div class="tip-item">
-        <div class="num">6</div>
-        <p><strong>Play the daily challenge for accountability.</strong> Classic mode lets you replay and improve on the same shades. The daily challenge forces you to commit to one attempt per day, which makes the score more meaningful as a personal benchmark over time.</p>
-      </div>
+      <div class="tip-item"><div class="num">1</div><p><strong>Start with hue.</strong> Pick the color family before refining how vivid or bright your guess looks.</p></div>
+      <div class="tip-item"><div class="num">2</div><p><strong>Change one slider at a time.</strong> Use small saturation and lightness adjustments so you can see what each one does.</p></div>
+      <div class="tip-item"><div class="num">3</div><p><strong>Use the result as feedback.</strong> Compare your guess and target, then choose one adjustment to try in the next round.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>Color Accuracy Test FAQ</h2>
+    <h2>HSL color game FAQ</h2>
     <div class="faq-list">
-      <details open>
-        <summary>What is a color accuracy test?</summary>
-        <p>A color accuracy test measures how closely you can reproduce a target color. ToonTones shows you one shade at a time, hides it, and scores your HSL slider match from 0 to 10.</p>
-      </details>
-      <details>
-        <summary>Is ToonTones a clinical color vision test?</summary>
-        <p>No. ToonTones is a browser color memory game and practice test. It can help you notice how precise your color recall feels, but it is not a medical or clinical color vision exam.</p>
-      </details>
-      <details>
-        <summary>How can I improve my ToonTones color accuracy score?</summary>
-        <p>Study the target shade for a few seconds, set hue first, then adjust saturation and lightness. Short repeated rounds are the fastest way to build better color recall.</p>
-      </details>
-      <details>
-        <summary>Is colour accuracy the same as color accuracy?</summary>
-        <p>Yes. Colour accuracy and color accuracy mean the same thing. ToonTones uses the US spelling in page titles, but the test is also relevant if you search with UK spelling.</p>
-      </details>
-      <details>
-        <summary>Does this test measure monitor color accuracy?</summary>
-        <p>No. ToonTones measures how closely you can match a remembered shade. Your display affects what you see, but this page does not calibrate, certify, or diagnose monitor color accuracy.</p>
-      </details>
+      <details open><summary>How do I play the HSL color game?</summary><p>Select Play the HSL Color Game to start the first round. Use hue, saturation and lightness sliders to recreate each target shade. Lock in each guess and finish five rounds for an average score.</p></details>
+      <details><summary>What is a good HSL color game score?</summary><p>ToonTones has no verified average score across all players. A higher score means a closer match under this game’s scoring rule. Compare your own rounds on the same device rather than treating a score as a professional benchmark.</p></details>
+      <details><summary>How is the color accuracy score calculated?</summary><p>ToonTones converts the chosen color to RGB, calculates a weighted RGB distance from the target, and maps that distance to a 0–10 score with a non-linear curve. The final result is the average of five round scores.</p></details>
+      <details><summary>Does this test measure monitor accuracy or color vision?</summary><p>No. ToonTones is a color matching and memory game. It does not calibrate a monitor or provide a medical color vision assessment.</p></details>
     </div>
   </section>
 
   <section class="cta-block">
-    <h2>Test Your Color Accuracy Now</h2>
-    <p>Five shades, three sliders, one score. See exactly how precise your color recall is today — then try to improve it tomorrow.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Take the Free Color Accuracy Test</a>
+    <h2>Ready to match your first shade?</h2>
+    <p>Five shades, three sliders and your own score to beat.</p>
+    <a class="btn-primary" href="/?play=classic">▶ Play the HSL Color Game</a>
+    <p class="play-note">Starts round 1 of 5.</p>
   </section>
 
   <section>
     <h2>Explore More</h2>
     <div class="related-links">
-      <a class="related-link" href="/" title="Play ToonTones color memory game">Play ToonTones Now</a>
+      <a class="related-link" href="/?play=classic" title="Play ToonTones color memory game">Play ToonTones Now</a>
       <a class="related-link" href="/color-memory-test/" title="Color memory test online">Color Memory Test</a>
       <a class="related-link" href="/odd-color-out/" title="Odd color out game and color difference practice">Odd Color Out</a>
       <a class="related-link" href="/daily-color-challenge/" title="Daily color challenge on ToonTones">Daily Color Challenge</a>

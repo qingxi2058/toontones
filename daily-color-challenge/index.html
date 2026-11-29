@@ -31,7 +31,7 @@
         "name": "What is the ToonTones daily color challenge?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The ToonTones daily color challenge is a set of five color shades that every player sees on the same calendar day. Because the shades are identical for all players, scores are directly comparable without any coordination."
+          "text": "The ToonTones daily color challenge gives everyone the same five shades during a UTC day. The set resets at 00:00 UTC. Compare a first run with a friend's first run for a fair comparison; replays are available."
         }
       },
       {
@@ -39,7 +39,7 @@
         "name": "Does the daily challenge reset every day?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The five-shade set changes at midnight each day. A new set of colors is generated from the game library for each calendar date."
+          "text": "Yes. The five-shade set changes at 00:00 UTC, independently of your local time zone. A UTC date selects the set from the game library when you start a daily run."
         }
       },
       {
@@ -121,34 +121,34 @@
   <section>
     <span class="kicker">Daily Challenge</span>
     <h1>Toon Tone Daily Color Challenge: Five Shades, One Score</h1>
-    <p class="hero-sub">Every day ToonTones generates a new set of five target shades. Every player on that calendar day sees the exact same five colors. That makes your score directly comparable to anyone else who plays — no coordination, no separate session link needed.</p>
+    <p class="hero-sub">Play five shades shared by everyone during the same UTC day. The set resets at 00:00 UTC. Compare your first run with a friend, then come back tomorrow for the next set. No account required.</p>
     <a class="btn-primary" href="/?mode=daily" title="Play today's ToonTones daily color challenge">▶ Play Today's Five Shades</a>
   </section>
 
   <section>
     <h2>How the Daily Challenge Works</h2>
-    <p>ToonTones uses the current date as a seed to generate a consistent set of five shades for all players on that day. The seed changes at midnight, so each new calendar day brings a completely different five-shade set. Within a single day, every player — wherever they are and whatever time they open the game — receives the same five colors in the same order.</p>
-    <p>This matters because it makes the daily challenge genuinely competitive without any setup. You don't need to create a room, share a custom link first, or agree on settings with a friend. Open the game, complete five rounds, and your score is instantly comparable to anyone else's daily score.</p>
+    <p>ToonTones uses the current UTC date as a seed to select five shades from the game library when you start a daily run. The seed changes at 00:00 UTC. Start during the same UTC day as a friend and you receive the same colors in the same order, even if your local calendar dates differ.</p>
+    <p>Complete five rounds and compare scores with a friend. For a fair first-run comparison, both of you should play before practising that day's set. Replays are available; there is no enforced one-attempt limit or separate global daily leaderboard.</p>
     <p>The scoring system is the same as Classic mode. Each round measures the color distance between your guessed shade and the target shade, converts it to a 0–10 accuracy reading, and averages all five readings for your final score. The only difference from Classic is that you can't choose which shades you get — you play whatever the day's seed produces.</p>
   </section>
 
   <section>
-    <h2>Why the Daily Format Drives Better Play</h2>
+    <h2>What You Can Do in Daily Mode</h2>
     <div class="highlight-row">
       <div class="highlight">
         <div class="icon">🎯</div>
         <h3>Shared reference</h3>
-        <p>Everyone on the same five shades means one winner per day, not just a personal best.</p>
+        <p>Start on the same UTC day as your friends to compare the same five shades.</p>
       </div>
       <div class="highlight">
         <div class="icon">⚡</div>
-        <h3>Two-minute session</h3>
-        <p>Five rounds, no replays in daily mode. Fast enough to play before or after anything.</p>
+        <h3>Five-round run</h3>
+        <p>Finish five shades, then reopen Today's Challenge to replay the same daily set.</p>
       </div>
       <div class="highlight">
         <div class="icon">📈</div>
         <h3>Progress tracking</h3>
-        <p>Your today's best and all-time best are saved locally. Watch your score climb over weeks.</p>
+        <p>Your browser saves local best scores across all modes. These are not global daily rankings.</p>
       </div>
       <div class="highlight">
         <div class="icon">🔗</div>
@@ -194,33 +194,33 @@
 
   <section>
     <h2>Daily Challenge vs Classic Mode</h2>
-    <p>Classic mode lets you replay as many times as you want, shuffling a new random set of five shades each time. It is better for practice, warming up, or learning how specific colors behave on the HSL sliders. Daily mode is better for competition and tracking — one attempt, real score, shareable result.</p>
-    <p>Most ToonTones regulars start with the daily challenge the first time they open the game each day, then switch to Classic mode for additional practice rounds. The daily score goes on record regardless of how many Classic rounds you play afterward.</p>
+    <p>Classic mode shuffles a new random set for each run. Daily mode selects a shared set from the UTC date. Both modes allow replays and use the same scoring formula.</p>
+    <p>Today's Best and All-Time Best are saved only in this browser and combine Classic, Daily, and challenge-link scores. Today's Best follows your local calendar date; it is not a separate record of your first daily run. The daily puzzle itself still resets at 00:00 UTC.</p>
   </section>
 
   <section>
     <h2>Tips for a Strong Daily Score</h2>
-    <p>Because you only get one attempt in daily mode, slowing down on each shade is worth it. In Classic mode you can afford to guess loosely and learn from the feedback. In daily mode, every point counts. Take the full time you need to study each target shade before touching a slider.</p>
-    <p>The shades that cost players the most points in the daily challenge are mid-range neutrals — colors that are neither vivid nor grey, neither very light nor very dark. These tend to cluster in the 40–60% saturation range with 40–60% lightness. If a color looks "medium" in every direction, start at S=50 and L=50 and adjust from there rather than starting from an extreme.</p>
+    <p>Study the target shade before moving a slider. Set Hue for the color family, adjust Saturation for how vivid it looks, then use Lightness to make it lighter or darker.</p>
+    <p>After submitting, compare your guess with the target. You can revisit today's set to practise, or choose Classic for a fresh shuffle. Agree with a friend whether you are comparing first attempts or practised runs.</p>
   </section>
 
   <section>
     <h2>Frequently Asked Questions</h2>
     <details open>
       <summary>Is the daily challenge the same for all time zones?</summary>
-      <p>The daily set is determined by the calendar date at the moment you open the game in your local browser. Players in different time zones may be on different calendar dates and therefore see different five-shade sets.</p>
+      <p>Yes. The daily set uses the UTC date when you start the run and resets at 00:00 UTC. Players starting during the same UTC day receive the same five shades in the same order, regardless of their local time zone.</p>
     </details>
     <details>
       <summary>Can I replay the daily challenge?</summary>
-      <p>You can replay the game in Classic mode as many times as you want, but the daily set is designed as a single-attempt challenge. Your first completion score is saved as your daily best.</p>
+      <p>Yes. Reopen Today's Challenge to play the same set again before the next 00:00 UTC reset. Today's Best keeps the highest completed score across all game modes in this browser's local day, rather than preserving only your first daily attempt.</p>
     </details>
     <details>
       <summary>What happens to my score if I close the tab mid-game?</summary>
-      <p>If you close the browser before reaching the results screen, the round is not saved. Reopen the game and it will start fresh with the same daily set still active for today.</p>
+      <p>If you close the tab before reaching the results screen, that run is not saved. Reopen Today's Challenge to start again; you receive the same set if it is still the same UTC day.</p>
     </details>
     <details>
       <summary>How is the daily set different from a challenge link?</summary>
-      <p>The daily set changes every calendar day automatically. A challenge link locks in a specific five-shade set permanently — anyone opening that link at any time plays the same five shades you played when you generated it, regardless of the date.</p>
+      <p>The daily set follows the UTC date. A challenge link contains the five selected shades, so a friend can play that set after the daily reset and compare their result with yours.</p>
     </details>
   </section>
 
