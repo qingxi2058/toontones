@@ -1016,6 +1016,8 @@
   let mixSaveTimer;
   const byId = id => document.getElementById(id);
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const runningMotion = new WeakMap();
+  let motionSettings = readMotionSettings();
   let isChallengeMode = false, isDailyMode = false, challengeTargetScore = null;
 
   function trackAnalytics(eventName, parameters = {}) {
@@ -1074,16 +1076,28 @@
     updateMix();
   }
 
-  function motion(element, frames, durationProperty = '--motion-fast') {
-    element.getAnimations().forEach(animation => animation.cancel());
-    if (motionPreference.matches) return null;
-    const root = getComputedStyle(document.documentElement);
-    const duration = parseFloat(root.getPropertyValue(durationProperty));
-    return element.animate(frames, { duration, easing: root.getPropertyValue('--motion-ease').trim() });
+  function readMotionSettings() {
+    const style = getComputedStyle(document.documentElement);
+    return {
+      fast: parseFloat(style.getPropertyValue('--motion-fast')) || 145,
+      reveal: parseFloat(style.getPropertyValue('--motion-reveal')) || 210,
+      easing: style.getPropertyValue('--motion-ease').trim() || 'ease-out'
+    };
   }
 
-  function reveal(element, durationProperty) {
-    return motion(element, [{ opacity: .45, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], durationProperty);
+  function motion(element, frames, speed = 'fast') {
+    runningMotion.get(element)?.cancel();
+    if (motionPreference.matches) return null;
+    const animation = element.animate(frames, {
+      duration: motionSettings[speed],
+      easing: motionSettings.easing
+    });
+    runningMotion.set(element, animation);
+    return animation;
+  }
+
+  function reveal(element, speed) {
+    return motion(element, [{ opacity: .45, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], speed);
   }
 
   function showScreen(id, animate = true) {
@@ -1092,12 +1106,30 @@
     }
     byId('btnPause').hidden = id !== 'screenGame';
     document.body.classList.toggle('playing', id === 'screenGame');
-    if (animate) reveal(byId(id), '--motion-reveal');
+    if (animate) reveal(byId(id), 'reveal');
   }
 
   function keepInView(element) {
     element.focus({ preventScroll: true });
     element.scrollIntoView({ block: 'nearest' });
+  }
+
+  function focusResultAfterPaint(previousFocus) {
+    // Let the browser lay out the new screen before reading its bounds.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (stage !== 'result' || document.querySelector('dialog[open]')) return;
+      const active = document.activeElement;
+      if (active !== document.body && active !== previousFocus) return;
+      const heading = byId('resultHeading');
+      const bounds = heading.getBoundingClientRect();
+      const viewport = window.visualViewport;
+      const top = viewport?.offsetTop ?? 0;
+      const bottom = top + (viewport?.height ?? innerHeight);
+      heading.focus({ preventScroll: true });
+      if (bounds.top < top || bounds.bottom > bottom) {
+        heading.scrollIntoView({ block: 'nearest' });
+      }
+    }));
   }
 
   // =============================================
@@ -1288,8 +1320,9 @@
       trackAnalytics('game_complete', { game_mode: gameMode() });
       saveRun();
     }
+    const previousFocus = document.activeElement;
     showScreen('screenResult', !restoring);
-    if (!restoring) keepInView(byId('resultHeading'));
+    if (!restoring) focusResultAfterPaint(previousFocus);
   }
 
   function refreshScores() {
@@ -1694,6 +1727,7 @@ ${generateChallengeLink()}`;
     if (stage !== 'intro') saveRun();
   });
   motionPreference.addEventListener('change', event => {
+    motionSettings = readMotionSettings();
     if (!event.matches) return;
     byId('previousTarget').hidden = true;
     document.getAnimations().forEach(animation => animation.cancel());
