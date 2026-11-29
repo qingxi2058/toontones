@@ -110,6 +110,7 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
@@ -118,7 +119,7 @@
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/" title="Play ToonTones color memory game">▶ Play the Color Game</a>
+  <a class="btn-play" href="/?play=classic" title="Play ToonTones color memory game">▶ Play the Color Game</a>
 </nav>
 
 <div class="page-wrap">
@@ -137,7 +138,7 @@
         <div style="color:var(--muted);margin-top:4px;">Also seen: #FFF359 · #F9E24D</div>
       </div>
     </div>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Try to Match SpongeBob Yellow</a>
+    <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">Play Classic</a>
   </section>
 
   <section>
@@ -165,8 +166,8 @@
 
   <section>
     <h2>Can You Recreate SpongeBob Yellow From Memory?</h2>
-    <p>Knowing the hex code is one thing — reproducing the exact shade from memory is another. That is the whole idea behind <a href="/" title="Play ToonTones color memory game">ToonTones</a>, a free color memory game built around pop-culture shades like SpongeBob yellow. You study a color for a few seconds, it hides, and you rebuild it with hue, saturation, and lightness sliders. Each round is scored 0–10 so you can see how close your color memory really is.</p>
-    <p>Most people are confident they "know" SpongeBob yellow until the swatch disappears and they have to set the sliders blind. Try it and see how you score. If you want the precision-focused version, the <a href="/color-accuracy-test/" title="Color accuracy test with HSL sliders">color accuracy test</a> grades reproduction, while the <a href="/color-memory-test/" title="Color memory test — how good is your color recall">color memory test</a> stresses recall.</p>
+    <p>Knowing the hex code is one thing — reproducing the exact shade from memory is another. That is the whole idea behind <a href="/" title="Play ToonTones color memory game">ToonTones</a>, a free color memory game built around pop-culture shades like SpongeBob yellow. The full game uses a random set of five cartoon-inspired colors and keeps each target in view.</p>
+    <p>Try matching ToonTones’ cartoon-inspired shades and see how closely each mix lands. If you want the precision-focused version, the <a href="/color-accuracy-test/" title="Color accuracy test with HSL sliders">color accuracy test</a> grades reproduction, while the <a href="/color-memory-test/" title="Color memory test — how good is your color recall">color memory test</a> stresses recall.</p>
   </section>
 
   <section>
@@ -189,8 +190,8 @@
 
   <section class="cta-block">
     <h2>Test Your Color Memory on SpongeBob Yellow</h2>
-    <p>You know the hex now — but can your eyes hit it from memory? Play ToonTones free and find out in under a minute.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Play the Free Color Game</a>
+    <p>The full game uses a random set of five cartoon-inspired colors and keeps each target in view.</p>
+    <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">▶ Play the Free Color Game</a>
   </section>
 
   <section>
@@ -226,8 +227,8 @@
 
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

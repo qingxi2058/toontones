@@ -275,12 +275,6 @@
       font-size: 12px;
       font-weight: 750;
     }
-    #targetSwatch, #guessSwatch { background: #68d3ff; }
-    #targetSwatch.hidden-target {
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04)),
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 10px, rgba(0,0,0,0.05) 10px 20px);
-    }
     .game-copy {
       padding: 18px;
       background: rgba(0,0,0,0.16);
@@ -429,31 +423,33 @@
       .shade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
+  <link rel="stylesheet" href="/assets/secondary-game.css">
 </head>
-<body>
+<body class="warmup-page">
 
 <nav>
   <a class="logo" href="/" title="Play ToonTones color memory game">
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/" title="Play the full ToonTones color memory game">Play Full Game</a>
+  <a class="btn-play" href="/?play=classic" title="Play the full ToonTones color memory game">Play Full Game</a>
 </nav>
 
 <section class="challenge-strip" aria-labelledby="spotlight-title">
   <div class="challenge-strip-inner">
     <div class="challenge-copy">
-      <span class="challenge-badge">Today's Warm-Up</span>
+      <span class="challenge-badge">Memory practice</span>
       <h2 id="spotlight-title">Try one toon tone before the full game</h2>
-      <p id="spotlightPrompt">What is the color of Hero cape red?</p>
+      <p>Study one shade for three seconds, then mix it from memory.</p>
     </div>
     <div class="challenge-side">
       <div class="challenge-meta" aria-label="Game quick facts">
-        <span>5 shades</span>
+        <span>1 shade</span>
         <span>0-10 score</span>
         <span>No signup</span>
       </div>
-      <button class="challenge-action" type="button" id="spotlightStartBtn">Start This Shade</button>
+      <a class="challenge-action" href="#warmup">Go to warm-up</a>
     </div>
   </div>
 </section>
@@ -464,21 +460,21 @@
   <section>
     <span class="kicker">Free browser color challenge</span>
     <h1>Toon Tone Game: Free Color Memory Challenge</h1>
-    <p class="hero-sub">Play a toon tone game directly in your browser. Study a cartoon-style shade, recreate it with HSL sliders, and get a 0-10 color accuracy score. ToonTones is independent, free, and built for quick five-shade rounds.</p>
+    <p class="hero-sub">Try a one-shade memory warm-up, or match five visible shades with hue, saturation and lightness sliders in the full game.</p>
     <div class="cta-row">
-      <a class="btn-primary" href="/" title="Play the full ToonTones color memory game">Play the Full 5-Round Game</a>
+      <a class="btn-primary" href="/?play=classic" title="Play the full ToonTones color memory game">Play the Full 5-Round Game</a>
       <a class="btn-secondary" href="/how-to-play/" title="Learn how to play ToonTones">How It Works</a>
     </div>
   </section>
 
   <section id="warmup" aria-labelledby="warmup-title">
-    <h2 id="warmup-title">Try a One-Color Warm-Up</h2>
-    <p>This mini round shows the core toon tone loop on the page: memorize the target, adjust hue, saturation, and lightness, then submit your guess. Use the full game when you want five shades and shareable results.</p>
+    <h2 id="warmup-title" tabindex="-1">Try a One-Color Warm-Up</h2>
+    <p>You get three seconds to look at a color. Then mix it from memory and lock in your guess.</p>
 
-    <div class="game-panel">
+    <div class="game-panel" id="warmupPanel" data-phase="ready">
       <div class="swatch-stack">
         <div class="swatch-card" id="targetSwatch">
-          <span class="swatch-label">Target shade</span>
+          <span class="swatch-label" id="targetLabel">Target shade</span>
         </div>
         <div class="swatch-card" id="guessSwatch">
           <span class="swatch-label">Your mix</span>
@@ -486,28 +482,28 @@
       </div>
 
       <div class="game-copy">
-        <p class="prompt" id="promptText">Prompt: Hero cape red</p>
-        <p class="small-note" id="timerText">Study the target, then press Start Warm-Up.</p>
+        <p class="prompt" id="promptText" hidden></p>
+        <p class="small-note" id="timerText" role="status" tabindex="-1">The target appears when you start.</p>
 
-        <div class="controls" aria-label="HSL color controls">
+        <fieldset class="controls" id="warmupControls" aria-label="HSL color controls" disabled>
           <label class="control-row">
-            <span class="control-head"><span>Hue</span><span id="hVal">0</span></span>
-            <input id="hSlider" type="range" min="0" max="360" value="0" />
+            <span class="control-head"><span>Hue</span><span id="hVal" aria-hidden="true">180</span></span>
+            <input id="hSlider" type="range" min="0" max="360" value="180" />
           </label>
           <label class="control-row">
-            <span class="control-head"><span>Saturation</span><span id="sVal">70</span></span>
+            <span class="control-head"><span>Saturation</span><span id="sVal" aria-hidden="true">70</span></span>
             <input id="sSlider" type="range" min="0" max="100" value="70" />
           </label>
           <label class="control-row">
-            <span class="control-head"><span>Lightness</span><span id="lVal">50</span></span>
+            <span class="control-head"><span>Lightness</span><span id="lVal" aria-hidden="true">50</span></span>
             <input id="lSlider" type="range" min="0" max="100" value="50" />
           </label>
-        </div>
+        </fieldset>
 
-        <div class="result-box" id="resultBox">Your score will appear here after you submit.</div>
+        <p class="result-box" id="resultBox" tabindex="-1" hidden></p>
         <div class="button-row">
-          <button class="btn-primary" type="button" id="startBtn">Start Warm-Up</button>
-          <button class="btn-secondary" type="button" id="submitBtn">Submit Guess</button>
+          <button class="btn-primary" type="button" id="startBtn">Start warm-up</button>
+          <button class="btn-primary" type="button" id="submitBtn" hidden>Lock in</button>
         </div>
       </div>
     </div>
@@ -687,9 +683,9 @@
 
   const targetSwatch = document.getElementById("targetSwatch");
   const guessSwatch = document.getElementById("guessSwatch");
-  const spotlightPrompt = document.getElementById("spotlightPrompt");
-  const spotlightStartBtn = document.getElementById("spotlightStartBtn");
-  const warmupSection = document.getElementById("warmup");
+  const panel = document.getElementById("warmupPanel");
+  const targetLabel = document.getElementById("targetLabel");
+  const controls = document.getElementById("warmupControls");
   const promptText = document.getElementById("promptText");
   const timerText = document.getElementById("timerText");
   const resultBox = document.getElementById("resultBox");
@@ -702,8 +698,10 @@
   const startBtn = document.getElementById("startBtn");
   const submitBtn = document.getElementById("submitBtn");
 
-  let target = prompts[0];
-  let targetHidden = false;
+  let target = null;
+  let remaining = 0;
+  let startedAt = 0;
+  let hideTimer;
 
   function hslString(color) {
     return `hsl(${color.h} ${color.s}% ${color.l}%)`;
@@ -722,34 +720,65 @@
     hVal.textContent = guess.h;
     sVal.textContent = guess.s;
     lVal.textContent = guess.l;
-    guessSwatch.style.background = hslString(guess);
+    guessSwatch.style.setProperty("--guess", hslString(guess));
   }
 
-  function setTarget(nextTarget) {
-    target = nextTarget;
-    promptText.textContent = `Prompt: ${target.name}`;
-    spotlightPrompt.textContent = `What is the color of ${target.name}?`;
-    targetSwatch.classList.remove("hidden-target");
-    targetSwatch.style.background = hslString(target);
-    targetHidden = false;
+  function setPhase(phase) {
+    panel.dataset.phase = phase;
+    controls.disabled = phase !== "mix";
+    const showStart = phase === "ready" || phase === "result";
+    startBtn.textContent = phase === "result" ? "Try another shade" : "Start warm-up";
+    startBtn.hidden = !showStart;
+    submitBtn.hidden = phase !== "mix";
+    resultBox.hidden = phase !== "result";
   }
 
-  function startWarmup(nextPrompt) {
-    const next = nextPrompt || prompts[Math.floor(Math.random() * prompts.length)];
-    setTarget(next);
-    resultBox.textContent = "Memorize this shade. It will hide in 3 seconds.";
-    timerText.textContent = "Study the target now.";
-    startBtn.disabled = true;
-
-    window.setTimeout(() => {
-      targetSwatch.classList.add("hidden-target");
-      targetSwatch.style.background = "";
-      targetHidden = true;
-      timerText.textContent = "Target hidden. Mix the shade from memory, then submit.";
-      resultBox.textContent = "Adjust H, S, and L until your mix feels right.";
-      startBtn.disabled = false;
-    }, 3000);
+  function startWarmup() {
+    if (panel.dataset.phase === "study" || panel.dataset.phase === "mix") return;
+    const available = prompts.filter(prompt => prompt !== target);
+    target = available[Math.floor(Math.random() * available.length)];
+    hSlider.value = 180;
+    sSlider.value = 70;
+    lSlider.value = 50;
+    updateGuess();
+    promptText.textContent = target.name;
+    promptText.hidden = false;
+    targetSwatch.style.setProperty("--target", hslString(target));
+    targetLabel.textContent = "Target shade";
+    timerText.textContent = "Study the target for three seconds.";
+    remaining = 3000;
+    setPhase("study");
+    timerText.focus({ preventScroll: true });
+    targetSwatch.scrollIntoView({ block: "center" });
+    beginStudyTimer();
   }
+
+  function beginStudyTimer() {
+    if (document.hidden) return;
+    startedAt = performance.now();
+    hideTimer = setTimeout(() => {
+      hideTimer = undefined;
+      targetLabel.textContent = "Target hidden";
+      timerText.textContent = "Mix the shade from memory.";
+      setPhase("mix");
+      if (document.activeElement === timerText) {
+        hSlider.focus({ preventScroll: true });
+        hSlider.scrollIntoView({ block: "nearest" });
+      }
+    }, remaining);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (panel.dataset.phase !== "study") return;
+    if (document.hidden) {
+      if (hideTimer === undefined) return;
+      clearTimeout(hideTimer);
+      hideTimer = undefined;
+      remaining = Math.max(0, remaining - (performance.now() - startedAt));
+    } else {
+      beginStudyTimer();
+    }
+  });
 
   function hueDistance(a, b) {
     const diff = Math.abs(a - b);
@@ -757,6 +786,7 @@
   }
 
   function submitGuess() {
+    if (panel.dataset.phase !== "mix") return;
     const guess = currentGuess();
     const hDiff = hueDistance(guess.h, target.h);
     const sDiff = Math.abs(guess.s - target.s) / 100;
@@ -764,31 +794,25 @@
     const weighted = (hDiff * 0.55) + (sDiff * 0.2) + (lDiff * 0.25);
     const score = Math.max(0, 10 - (weighted * 10)).toFixed(2);
 
-    targetSwatch.classList.remove("hidden-target");
-    targetSwatch.style.background = hslString(target);
-    targetHidden = false;
-    timerText.textContent = "Target revealed. Start another warm-up or play the full game.";
-    resultBox.textContent = `Score: ${score}/10. Target H${target.h} S${target.s} L${target.l}. Your guess H${guess.h} S${guess.s} L${guess.l}.`;
+    targetLabel.textContent = "Target shade";
+    timerText.textContent = "Compare your mix with the target.";
+    resultBox.textContent = `${score}/10. Target H${target.h} S${target.s} L${target.l}. Your mix H${guess.h} S${guess.s} L${guess.l}.`;
+    setPhase("result");
+    resultBox.focus({ preventScroll: true });
+    resultBox.scrollIntoView({ block: "nearest" });
   }
 
-  [hSlider, sSlider, lSlider].forEach((slider) => {
-    slider.addEventListener("input", updateGuess);
-  });
-  startBtn.addEventListener("click", () => startWarmup());
-  spotlightStartBtn.addEventListener("click", () => {
-    warmupSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    startWarmup(target);
-  });
+  [hSlider, sSlider, lSlider].forEach(slider => slider.addEventListener("input", updateGuess));
+  startBtn.addEventListener("click", startWarmup);
   submitBtn.addEventListener("click", submitGuess);
 
-  setTarget(target);
   updateGuess();
 </script>
 
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

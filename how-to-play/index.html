@@ -34,7 +34,7 @@
       {"@type": "HowToStep", "name": "Set the sliders", "text": "Adjust the H (hue), S (saturation), and L (lightness) sliders until your mixed color matches your memory of the target."},
       {"@type": "HowToStep", "name": "Lock in your guess", "text": "Press Confirm to submit your shade. Your accuracy score for that round is shown immediately."},
       {"@type": "HowToStep", "name": "Complete five shades", "text": "Repeat for all five rounds. Your final score is the average of five accuracy readings."},
-      {"@type": "HowToStep", "name": "Share your result", "text": "Use the share button to post your score or send a challenge link to friends."}
+      {"@type": "HowToStep", "name": "Share your result", "text": "Choose Copy challenge link to send the same five shades to a friend."}
     ]
   }
   </script>
@@ -109,7 +109,7 @@
     /* RELATED */
     .related { margin-bottom: 56px; }
     .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .related-link { padding: 10px 18px; border-radius: 50px; background: var(--glass); border: 1px solid var(--glass-b); font-size: 14px; font-weight: 600; color: white; text-decoration: none; transition: background 0.2s; }
+    .related-link { padding: 10px 18px; border-radius: 50px; background: var(--glass); border: 1px solid var(--glass-b); font-size: 14px; font-weight: 600; color: white; text-decoration: none; transition: background-color var(--t); }
     .related-link:hover { background: var(--glass-b); text-decoration: none; }
 
     /* FOOTER */
@@ -117,6 +117,7 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
@@ -125,7 +126,7 @@
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/" title="Play ToonTones color memory game">▶ Play Now</a>
+  <a class="btn-play" href="/?play=classic" title="Play ToonTones color memory game">▶ Play Now</a>
 </nav>
 
 <div class="page-wrap">
@@ -135,9 +136,9 @@
   <section class="page-hero">
     <span class="kicker">Rules &amp; Guide</span>
     <h1>How to Play ToonTones: Toon Tone Color Memory Game</h1>
-    <p class="hero-sub">ToonTones is a five-shade color memory game. Each round shows you a target color, then hides it. Your job is to recreate that exact shade using three sliders — hue, saturation, and lightness — and score as close to 10 as possible.</p>
+    <p class="hero-sub">ToonTones is a five-shade color memory game. Match five visible target colors with hue, saturation and lightness sliders. Lock in each mix to see how close it came out of 10.</p>
     <div class="cta-row">
-      <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Play Your First Round</a>
+      <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">▶ Play Your First Round</a>
     </div>
   </section>
 
@@ -183,7 +184,7 @@
         <div class="step-num">6</div>
         <div class="step-body">
           <h3>Confirm your guess and review the score</h3>
-          <p>When your preview looks as close as possible to the target, press Confirm. The game compares your mixed shade to the target using color distance and awards a score between 0 and 10. A score of 10 means your shade matched perfectly. After five rounds, your average across all five shades is your final score for that session.</p>
+          <p>When your preview looks as close as possible to the target, select Lock in. The game compares your mixed shade to the target using color distance and awards a score between 0 and 10. A score of 10 means your shade matched perfectly. After five rounds, your average across all five shades is your final score for that session.</p>
         </div>
       </div>
     </div>
@@ -286,8 +287,8 @@
 
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

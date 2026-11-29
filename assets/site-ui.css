@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light dark;
+  --motion-press: 95ms;
+  --motion-fast: 145ms;
+  --motion-reveal: 210ms;
+  --motion-ease: cubic-bezier(.22, .7, .28, 1);
+  --t: var(--motion-fast) var(--motion-ease);
+  --ink: light-dark(#211a37, #fff);
+  --focus: light-dark(#5e3ab4, #c8ff00);
+  --score-high: light-dark(#426000, #c8ff00);
+  --score-mid: light-dark(#765600, #ffd60a);
+  --score-low: light-dark(#981e44, #ff929f);
+}
+
+[hidden] { display: none !important; }
+
+:where(button, a, summary, input, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+:where(button, summary, .button, a[class*="btn-"], .challenge-action) {
+  transition: transform var(--motion-press) var(--motion-ease),
+    opacity var(--t), background-color var(--t), color var(--t), border-color var(--t);
+}
+
+:where(button:enabled, .button, a[class*="btn-"], .challenge-action):active {
+  transform: scale(.98);
+}
+
+:where(button:disabled) { cursor: default; }
+
+nav, .site-nav { gap: 10px; }
+
+html { scroll-padding-top: 76px; }
+
+:where(details[open] > :not(summary)) {
+  animation: site-reveal var(--motion-fast) var(--motion-ease);
+}
+
+:where(details > summary) { cursor: pointer; }
+
+.score-high { color: var(--score-high); }
+.score-mid { color: var(--score-mid); }
+.score-low { color: var(--score-low); }
+
+.ad-slot {
+  width: min(320px, 100vw);
+  height: 50px;
+  overflow: hidden;
+}
+
+@keyframes site-reveal {
+  from { opacity: .45; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:root {
+    color-scheme: light;
+    --bg: #f6f3fb;
+    --text: #211a37;
+    --lime: #405800;
+    --cyan: #005d7b;
+    --pink: #96277f;
+    --glass: #ede7f8;
+    --glass-b: #d8cde8;
+    --panel: #ede7f8;
+    --line: #d8cde8;
+    --muted: #585069;
+    --body: #40374e;
+  }
+
+  body { color: var(--ink); }
+
+  nav, .site-nav {
+    background: #faf7ff;
+    border-color: #e5daef;
+  }
+
+  :is(.logo-name, h1, h2, h3, summary, .lede, nav .brand, .rank-name, .score-num) {
+    color: var(--ink);
+  }
+
+  :is(footer, .site-foot, .site-footer, .small-note, .breadcrumb, .nav-links a, .meta, .subtle) {
+    color: var(--muted);
+  }
+
+  :is(.btn-primary, .btn-play, .button.primary, .btn-pill.accent, .btn-lock, .btn-share, .btn-modal-close, .challenge-action) {
+    background: #6038a5;
+    color: #fff;
+  }
+
+  :is(.btn-primary, .btn-play, .button.primary, .btn-pill.accent, .btn-lock, .btn-share, .btn-modal-close, .challenge-action):hover {
+    background: #51308f;
+    color: #fff;
+  }
+
+  :is(.btn-secondary, .btn-again, .btn-platform, .btn-poster, .btn-ghost, .tab, .related-link) {
+    background: #eee7f8;
+    border-color: #d7cce6;
+    color: var(--ink);
+  }
+
+  :is(.btn-secondary, .btn-again, .btn-platform, .btn-poster, .btn-ghost, .tab, .related-link):hover {
+    background: #e3d7f4;
+    border-color: #c7b7de;
+    color: var(--ink);
+  }
+
+  .logo-mark { background: linear-gradient(135deg, #d3f882, #a5e9fc 53%, #f8bdeb); }
+  .page-wrap :is(.tier strong, .faq-list summary, .card .metric, .small-note,
+    .table-note, .play-note, figcaption, .lang-switch a.active),
+  .warmup-page .challenge-strip p { color: var(--body); }
+
+  .page-wrap :is(.s-good, .s-fair) td:first-child,
+  .page-wrap .band.bronze .range { color: var(--score-mid); }
+
+  .page-wrap :is(.tip-item .num, .step-num, .share-step-num) { color: #fff; }
+  .hero-swatch .codes b { color: var(--ink) !important; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-press: 0s;
+    --motion-fast: 0s;
+    --motion-reveal: 0s;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  :where(button:enabled, .button, a[class*="btn-"], .challenge-action):active {
+    transform: none;
+  }
+}
+
+:is(button, .button, a[class*="btn-"], .challenge-action) { user-select: none; }
+
+.ad-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted, #b8afcf);
+}

@@ -33,7 +33,7 @@
       "name": "Can I test if I know these colors?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. ToonTones shows a character shade, hides it, and scores how accurately you rebuild it from memory on a 0\u201310 scale."
+        "text": "Yes. ToonTones shows a character-inspired shade and scores how accurately you match it on a 0\u201310 scale."
       }
     }
   ]
@@ -73,20 +73,21 @@
     .related-link { padding:10px 18px; border-radius:50px; background:var(--glass); border:1px solid var(--glass-b); font-size:14px; font-weight:600; color:white; text-decoration:none; }
     footer { text-align:center; padding:32px 24px; border-top:1px solid var(--glass-b); font-size:13px; color:var(--muted); } footer a{ color:var(--muted); margin:0 8px; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
-<nav><a class="logo" href="/" title="Play ToonTones color memory game"><div class="logo-mark">Tt</div><span class="logo-name">ToonTones</span></a><a class="btn-play" href="/" title="Play ToonTones color memory game">&#9654; Play the Color Game</a></nav>
+<nav><a class="logo" href="/" title="Play ToonTones color memory game"><div class="logo-mark">Tt</div><span class="logo-name">ToonTones</span></a><a class="btn-play" href="/?play=classic" title="Play ToonTones color memory game">&#9654; Play the Color Game</a></nav>
 <div class="page-wrap">
   <p class="breadcrumb"><a href="/" title="Play ToonTones color memory game">Home</a> &rsaquo; Character Colors</p>
   <section>
     <span class="kicker">Character Colors</span>
     <h1>Cartoon Character Colors &amp; Hex Codes</h1>
     <p class="hero-sub">The exact hex codes behind the most iconic cartoon characters &mdash; and a free color memory game to test whether you can actually rebuild them from memory. Pick a character to see its full palette.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">&#9654; Play the Color Game</a>
+    <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">&#9654; Play the Color Game</a>
   </section>
   <section>
     <h2>Browse Character Colors</h2>
-    <div class="swatch-grid"><a class="swatch" style="text-decoration:none;color:white;display:block;" href="/characters/spongebob-color/" title="What color is SpongeBob"><div class="box" style="background:#F9E03B;"></div><div class="name">SpongeBob</div><div class="hex">#F9E03B</div></a><a class="swatch" style="text-decoration:none;color:white;display:block;" href="/characters/pikachu-color/" title="What color is Pikachu"><div class="box" style="background:#FFD900;"></div><div class="name">Pikachu</div><div class="hex">#FFD900</div></a><a class="swatch" style="text-decoration:none;color:white;display:block;" href="/characters/mario-color/" title="What color is Mario"><div class="box" style="background:#E52521;"></div><div class="name">Mario</div><div class="hex">#E52521</div></a><a class="swatch" style="text-decoration:none;color:white;display:block;" href="/characters/homer-simpson-color/" title="What color is Homer Simpson"><div class="box" style="background:#FED90F;"></div><div class="name">Homer Simpson</div><div class="hex">#FED90F</div></a></div>
+    <div class="swatch-grid"><a class="swatch" style="text-decoration:none;color:var(--ink);display:block;" href="/characters/spongebob-color/" title="What color is SpongeBob"><div class="box" style="background:#F9E03B;"></div><div class="name">SpongeBob</div><div class="hex">#F9E03B</div></a><a class="swatch" style="text-decoration:none;color:var(--ink);display:block;" href="/characters/pikachu-color/" title="What color is Pikachu"><div class="box" style="background:#FFD900;"></div><div class="name">Pikachu</div><div class="hex">#FFD900</div></a><a class="swatch" style="text-decoration:none;color:var(--ink);display:block;" href="/characters/mario-color/" title="What color is Mario"><div class="box" style="background:#E52521;"></div><div class="name">Mario</div><div class="hex">#E52521</div></a><a class="swatch" style="text-decoration:none;color:var(--ink);display:block;" href="/characters/homer-simpson-color/" title="What color is Homer Simpson"><div class="box" style="background:#FED90F;"></div><div class="name">Homer Simpson</div><div class="hex">#FED90F</div></a></div>
     <div class="related-links">
       <a class="related-link" href="/characters/stitch-color/">Stitch blue</a>
       <a class="related-link" href="/characters/goku-color/">Goku orange</a>
@@ -104,12 +105,12 @@
   </section>
   <section>
     <h2>Character Colors FAQ</h2>
-    <div class="faq-list"><details open><summary>What are cartoon character colors?</summary><p>Cartoon character colors are the signature hex codes that define iconic characters — like SpongeBob yellow (#F9E03B) or Mario red (#E52521). ToonTones turns them into a color memory game.</p></details><details><summary>Can I test if I know these colors?</summary><p>Yes. ToonTones shows a character shade, hides it, and scores how accurately you rebuild it from memory on a 0–10 scale.</p></details></div>
+    <div class="faq-list"><details open><summary>What are cartoon character colors?</summary><p>Cartoon character colors are the signature hex codes that define iconic characters — like SpongeBob yellow (#F9E03B) or Mario red (#E52521). ToonTones turns them into a color memory game.</p></details><details><summary>Can I test if I know these colors?</summary><p>Yes. ToonTones shows a character-inspired shade and scores how accurately you match it on a 0–10 scale.</p></details></div>
   </section>
   <section class="cta-block">
     <h2>Test Your Character Color Memory</h2>
     <p>Pick a character, learn the hex, then see if your eyes can hit it blind. Free, instant, no signup.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">&#9654; Play ToonTones Free</a>
+    <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">&#9654; Play ToonTones Free</a>
   </section>
 </div>
 <footer>
@@ -127,8 +128,8 @@
 </footer>
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = { 'key':'8a43c2b7ac7a151b70466d59e1851fd1','format':'iframe','height':50,'width':320,'params':{} };
       </script>

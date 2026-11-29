@@ -63,7 +63,7 @@
         "name": "What are all the Tone Legends tiers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ToonTones has five score tiers: Training (any completed round), Good Instincts (7.00+), Color Hunter (8.50+), Sharp Eye (9.20+), and Tone Legend (9.80+). Each tier unlocks based on your all-time best score and is visible on this Tone Legends page."
+          "text": "ToonTones has five score tiers: Training (any completed round), Instinct (7.00+), Hunter (8.50+), Sharp Eye (9.20+), and Tone Legend (9.80+). Each tier unlocks based on your all-time best score and is visible on this Tone Legends page."
         }
       },
       {
@@ -141,22 +141,13 @@
     .btn-primary:hover, .btn-secondary:hover { opacity: 0.9; text-decoration: none; }
     .board { background: rgba(255,255,255,0.08); border: 1px solid var(--glass-b); border-radius: 24px; padding: 28px; box-shadow: 0 20px 70px rgba(0,0,0,0.26); }
     .board-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
-    .live-pill { display: inline-flex; align-items: center; gap: 8px; color: #66ff9a; font-weight: 850; background: rgba(102,255,154,0.12); border: 1px solid rgba(102,255,154,0.25); border-radius: 999px; padding: 7px 12px; font-size: 13px; }
-    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #16d66b; box-shadow: 0 0 14px rgba(22,214,107,0.85); }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(255,255,255,0.06); border-radius: 16px; padding: 6px; margin-bottom: 14px; }
     .tab { border: 0; border-radius: 12px; padding: 10px 12px; color: rgba(255,255,255,0.68); background: transparent; font: inherit; font-weight: 800; cursor: pointer; }
     .tab.active { color: #0c0a1e; background: linear-gradient(135deg, var(--lime), var(--cyan)); }
-    .countdown { display: flex; justify-content: space-between; gap: 16px; background: rgba(200,255,0,0.09); border: 1px solid rgba(200,255,0,0.18); border-radius: 14px; padding: 12px 16px; color: var(--body); font-weight: 780; margin-bottom: 16px; }
-    .countdown strong { color: var(--lime); letter-spacing: 0.5px; }
     .rank-list { display: grid; gap: 10px; }
     .rank-row { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .rank-row:last-child { border-bottom: 0; }
-    .rank-num { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgba(200,255,0,0.13); color: var(--lime); font-weight: 900; }
-    .rank-name { color: white; font-weight: 850; }
-    .rank-note { color: var(--muted); font-size: 0.87rem; }
-    .rank-score { color: white; font-weight: 900; font-size: 1.15rem; }
     .your-row { margin-top: 14px; padding: 16px; border: 1px solid rgba(0,229,255,0.24); background: rgba(0,229,255,0.08); border-radius: 16px; }
-    .your-row strong { color: var(--cyan); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 20px; }
     .card { padding: 22px 24px; background: var(--glass); border: 1px solid var(--glass-b); border-radius: 18px; }
     .card .metric { color: white; font-size: 2rem; font-weight: 900; line-height: 1; margin-bottom: 10px; }
@@ -183,19 +174,21 @@
       .board { padding: 20px; border-radius: 18px; }
       .board-top { flex-direction: column; }
       .rank-row { grid-template-columns: 38px 1fr auto; gap: 10px; }
-      .rank-score { font-size: 1rem; }
       .tier { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
+  <link rel="stylesheet" href="/assets/secondary-game.css">
+  <script src="/assets/local-scores.js"></script>
 </head>
-<body>
+<body class="legends-page">
 
 <nav>
   <a class="logo" href="/" title="Play ToonTones color memory game">
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/" title="Play ToonTones color memory game">Play Now</a>
+  <a class="btn-play" href="/?play=classic" title="Play ToonTones color memory game">Play Now</a>
 </nav>
 
 <div class="page-wrap">
@@ -205,10 +198,10 @@
   <section>
     <span class="kicker">Tone Legends</span>
     <h1>Tone Legends: The ToonTones Color Game Leaderboard, Top 100 & Score Tiers</h1>
-    <p class="hero-sub">Tone Legends is the leaderboard side of the ToonTones color game — it turns every five-shade run into something worth chasing. Track your best color accuracy score, climb the tiers toward the Top 100, then send friends a challenge link and see who has the sharper color memory.</p>
+    <p class="hero-sub">Tone Legends is the leaderboard side of the ToonTones color game — track your best five-shade score in this browser, find your score tier, and use a challenge link to compare with friends.</p>
     <div class="hero-actions">
-      <a class="btn-primary" href="/" title="Play ToonTones color memory game">Play a Round</a>
-      <a class="btn-secondary" href="/daily-color-challenge/" title="Daily color challenge on ToonTones">Try Daily Challenge</a>
+      <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">Play a Round</a>
+      <a class="btn-secondary" href="/?mode=daily" title="Daily color challenge on ToonTones">Play Daily Challenge</a>
       <a class="btn-secondary" href="/top-100-tone-legends/" title="Top 100 Tone Legends leaderboard guide">Top 100 Tone Legends</a>
     </div>
   </section>
@@ -218,47 +211,35 @@
       <div>
         <span class="kicker">Your board</span>
         <h2>Chase the next rank</h2>
-        <p>Your current records are read from this device only. No account is needed.</p>
+        <p>Your scores are saved in this browser. Compare them with the fixed score tiers below.</p>
       </div>
-      <div class="live-pill"><span class="live-dot"></span> Local Live</div>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Score view">
-      <button class="tab active" type="button" id="todayTab">Last 24h</button>
-      <button class="tab" type="button" id="alltimeTab">All-Time</button>
+    <div class="tabs" role="group" aria-label="Score period">
+      <button class="tab active" type="button" id="todayTab" aria-pressed="true" aria-controls="yourSummary">Today</button>
+      <button class="tab" type="button" id="alltimeTab" aria-pressed="false" aria-controls="yourSummary">All time</button>
     </div>
 
-    <div class="countdown">
-      <span>Daily reset</span>
-      <strong id="resetClock">--:--:--</strong>
-    </div>
+    <p class="your-row" id="yourSummary" aria-live="polite">Play one full round to create your first Tone Legends record.</p>
 
-    <div class="rank-list" id="rankList"></div>
-    <div class="your-row" id="yourSummary">Play one full round to create your first Tone Legends record.</div>
+    <details class="tier-reference">
+      <summary>View score tiers</summary>
+      <dl class="rank-list">
+        <div class="rank-row"><dt>Tone Legend</dt><dd>9.80+</dd></div>
+        <div class="rank-row"><dt>Sharp Eye</dt><dd>9.20+</dd></div>
+        <div class="rank-row"><dt>Hunter</dt><dd>8.50+</dd></div>
+        <div class="rank-row"><dt>Instinct</dt><dd>7.00+</dd></div>
+        <div class="rank-row"><dt>Training</dt><dd>First completed game</dd></div>
+      </dl>
+    </details>
   </section>
 
   <section>
     <h2>Why this makes ToonTones more replayable</h2>
-    <p>Tone Legends is built around the same <a href="/color-accuracy-test/" title="Color accuracy test with HSL sliders">color accuracy score</a> used in the main ToonTones game, but leaderboard progress also depends on how well you hold the target shade in memory before you touch the sliders. If your guess drifts early, use the <a href="/color-memory-test/" title="Color memory test — how good is your color recall">Color Memory Test</a> to isolate that recall step before coming back to the leaderboard.</p>
+    <p>Tone Legends is built around the same <a href="/color-accuracy-test/" title="Color accuracy test with HSL sliders">color accuracy score</a> used in the main ToonTones game, and the score tiers give you a target as your matches improve. If your guess drifts early, use the <a href="/color-memory-test/" title="Color memory test — how good is your color recall">Color Memory Test</a> to isolate that recall step before coming back to the leaderboard.</p>
     <p>A better <strong>Tone Legends game</strong> result starts with a better five-shade score: lock the hue, adjust saturation, then use lightness to close the final gap. If you are aiming for the rarest tier, keep the <a href="/top-100-tone-legends/" title="Top 100 Tone Legends leaderboard guide">Top 100 Tone Legends</a> target in mind while you practice.</p>
     <p>Some players find this page through related searches like <strong>legends tone</strong>, <strong>toon tone</strong>, <strong>tonetonegame</strong>, or <strong>tone legends color game</strong>. They all point to the same intent: a fast browser color memory game where your best score becomes a leaderboard target. ToonTones keeps those searches connected here, then sends players into the live game, the <a href="/toon-tone-game/" title="Free toon tone game by ToonTones">Toon Tone Game</a> entry page, or the <a href="/daily-color-challenge/" title="Daily color challenge on ToonTones">Daily Color Challenge</a>.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="metric" id="todayMetric">--</div>
-        <h3>Today's best</h3>
-        <p>One number to beat before the day resets.</p>
-      </div>
-      <div class="card">
-        <div class="metric" id="alltimeMetric">--</div>
-        <h3>All-time best</h3>
-        <p>A personal ceiling that gives every replay a clear purpose.</p>
-      </div>
-      <div class="card">
-        <div class="metric" id="tierMetric">New</div>
-        <h3>Current tier</h3>
-        <p>A simple status label players can chase and share.</p>
-      </div>
-    </div>
+
   </section>
 
   <section>
@@ -287,7 +268,7 @@
   <section>
     <h2>The Tone Legends Top 100</h2>
     <p>"Top 100 Tone Legends" is the goal every serious ToonTones player is chasing: the rarest band of scores, where every shade is rebuilt almost perfectly from memory. Right now ToonTones records are stored on your own device, so your personal best is your private Top 100 entry — and the tier system already shows exactly how close you are to legend territory.</p>
-    <p>In practice, a Top 100 score on the color game means living in the <strong>Tone Legend (9.80+)</strong> band consistently, not just once. Reaching 9.80 takes near-perfect hue, saturation, and lightness recall across all five shades. Most players plateau around 8, and that last stretch to 9.8 is where the real challenge lives.</p>
+    <p>In practice, a Top 100 score on the color game means living in the <strong>Tone Legend (9.80+)</strong> band consistently, not just once. Reaching 9.80 takes near-perfect hue, saturation, and lightness recall across all five shades. A score of 9.80 reflects a very close match across all five shades.</p>
     <p>Want to climb? Study each target shade a beat longer, lock the hue first, and replay the <a href="/daily-color-challenge/" title="Daily color challenge on ToonTones">daily challenge</a> to track your best over time. For a focused explanation of the top tier, use the <a href="/top-100-tone-legends/" title="Top 100 Tone Legends leaderboard guide">Top 100 Tone Legends</a> guide. A public, account-based Top 100 board may be added later — this page is built so it can plug in without changing how you play.</p>
   </section>
 
@@ -301,7 +282,7 @@
     <h2>How to Unlock Tone Legends</h2>
     <p>Tone Legends titles unlock automatically — there is nothing to install or activate. Finish a five-shade round on ToonTones and your rank appears on the result screen the moment your score is calculated.</p>
     <p>Each tier unlocks when your all-time best crosses its threshold. <strong>Tone Legend</strong> requires a 9.80 or higher — near-perfect recall across all five shades. Most players reach <strong>Good Instincts</strong> (7.00+) within a few sessions and <strong>Color Hunter</strong> (8.50+) after deliberate practice with the study tips on the <a href="/how-to-play/" title="How to play ToonTones color memory game">How to Play</a> page.</p>
-    <p>Your current tier is always visible on this page and on the result screen after each round. Challenge links include your tier so friends can see exactly what they need to beat.</p>
+    <p>Today and All time show the tier for the selected score. Challenge links send your score and the exact five shades so friends can try to beat it.</p>
   </section>
 
   <section>
@@ -324,7 +305,7 @@
     </details>
     <details>
       <summary>What are all the Tone Legends tiers?</summary>
-      <p>There are five tiers in order: Training (any completed round), Good Instincts (7.00+), Color Hunter (8.50+), Sharp Eye (9.20+), and Tone Legend (9.80+). Your tier is based on your all-time best score and updates after every round.</p>
+      <p>There are five tiers in order: Training (any completed round), Instinct (7.00+), Hunter (8.50+), Sharp Eye (9.20+), and Tone Legend (9.80+). Your tier is based on your all-time best score and updates after every round.</p>
     </details>
     <details>
       <summary>Is there a Tone Legends Top 100?</summary>
@@ -351,7 +332,7 @@
   <section>
     <h2>Explore More</h2>
     <div class="related-links">
-      <a class="related-link" href="/" title="Play ToonTones color memory game">Play ToonTones Now</a>
+      <a class="related-link" href="/?play=classic" title="Play ToonTones color memory game">Play ToonTones Now</a>
       <a class="related-link" href="/daily-color-challenge/" title="Daily color challenge on ToonTones">Daily Color Challenge</a>
       <a class="related-link" href="/top-100-tone-legends/" title="Top 100 Tone Legends leaderboard guide">Top 100 Tone Legends</a>
       <a class="related-link" href="/how-to-play/" title="How to play ToonTones color memory game">How to Play Guide</a>
@@ -384,110 +365,62 @@
 </footer>
 
 <script>
-  const STORAGE_KEY = 'toontones';
-  const LEGACY_STORAGE_KEY = ['ton', 'tones'].join('');
-  const tierRows = [
-    { name: '#LEGEND', note: 'Beat 9.80 to claim it', score: 9.80 },
-    { name: '#SHARPEYE', note: 'Beat 9.20 to pass it', score: 9.20 },
-    { name: '#HUNTER', note: 'Beat 8.50 to pass it', score: 8.50 },
-    { name: '#INSTINCT', note: 'Beat 7.00 to pass it', score: 7.00 },
-    { name: '#TRAINING', note: 'Finish one full run', score: 0.01 }
-  ];
-  let activeView = 'today';
-
-  function loadScores() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-      const d = JSON.parse(saved || legacy || '{}');
-      if (!saved && legacy) localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
-      return d || {};
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function fmt(n) {
-    return typeof n === 'number' && !Number.isNaN(n) ? n.toFixed(2) : '--';
-  }
+  const todayButton = document.getElementById('todayTab');
+  const allTimeButton = document.getElementById('alltimeTab');
+  const summary = document.getElementById('yourSummary');
+  let period = 'today';
 
   function tierFor(score) {
-    if (!score) return 'New';
-    if (score >= 9.8) return 'Legend';
+    if (score == null) return 'New';
+    if (score >= 9.8) return 'Tone Legend';
     if (score >= 9.2) return 'Sharp Eye';
     if (score >= 8.5) return 'Hunter';
     if (score >= 7) return 'Instinct';
     return 'Training';
   }
 
-  function renderBoard() {
-    const today = new Date().toDateString();
-    const d = loadScores();
-    const todayScore = d.todayDate === today ? d.today : null;
-    const alltimeScore = d.alltime || null;
-    const current = activeView === 'today' ? todayScore : alltimeScore;
-    const rows = [...tierRows];
-    if (current) {
-      rows.push({ name: '#YOU', note: activeView === 'today' ? 'Your best today' : 'Your all-time best', score: current, you: true });
-    }
-    rows.sort((a, b) => b.score - a.score);
+  function renderBoard(nextPeriod = period) {
+    const changed = period !== nextPeriod;
+    period = nextPeriod;
+    const today = period === 'today';
+    const scores = toonScores.load();
+    const todayScore = scores.todayDate === new Date().toDateString() ? scores.today : null;
+    const score = today ? todayScore : scores.alltime;
 
-    document.getElementById('rankList').innerHTML = rows.slice(0, 6).map((r, i) => `
-      <div class="rank-row">
-        <div class="rank-num">${i + 1}</div>
-        <div>
-          <div class="rank-name">${r.name}</div>
-          <div class="rank-note">${r.note}</div>
-        </div>
-        <div class="rank-score">${fmt(r.score)}</div>
-      </div>
-    `).join('');
+    todayButton.setAttribute('aria-pressed', today);
+    allTimeButton.setAttribute('aria-pressed', !today);
+    todayButton.classList.toggle('active', today);
+    allTimeButton.classList.toggle('active', !today);
 
-    document.getElementById('todayMetric').textContent = fmt(todayScore);
-    document.getElementById('alltimeMetric').textContent = fmt(alltimeScore);
-    document.getElementById('tierMetric').textContent = tierFor(alltimeScore);
-
-    if (current) {
-      document.getElementById('yourSummary').innerHTML = `Your ${activeView === 'today' ? 'daily' : 'all-time'} record is <strong>${fmt(current)}/10</strong>. Current tier: <strong>${tierFor(current)}</strong>.`;
+    if (score == null) {
+      summary.textContent = today
+        ? 'No score saved for today. Finish a game to see it here.'
+        : 'No score saved yet. Finish a game to see your best.';
     } else {
-      document.getElementById('yourSummary').textContent = activeView === 'today'
-        ? "No score saved for today yet. Play one round to enter today's board."
-        : 'No all-time score saved yet. Finish one ToonTones round to create your first record.';
+      summary.textContent = `${today ? "Today's best" : "All-time best"}: ${score.toFixed(2)}/10 · ${tierFor(score)}`;
+    }
+
+
+    if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      summary.getAnimations().forEach(animation => animation.cancel());
+      const root = getComputedStyle(document.documentElement);
+      summary.animate([{ opacity: .45 }, { opacity: 1 }], {
+        duration: parseFloat(root.getPropertyValue('--motion-fast')),
+        easing: root.getPropertyValue('--motion-ease').trim()
+      });
     }
   }
 
-  function updateClock() {
-    const now = new Date();
-    const next = new Date(now);
-    next.setHours(24, 0, 0, 0);
-    const ms = next - now;
-    const h = Math.floor(ms / 3600000);
-    const m = Math.floor((ms % 3600000) / 60000);
-    const s = Math.floor((ms % 60000) / 1000);
-    document.getElementById('resetClock').textContent = [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
-  }
-
-  document.getElementById('todayTab').addEventListener('click', () => {
-    activeView = 'today';
-    document.getElementById('todayTab').classList.add('active');
-    document.getElementById('alltimeTab').classList.remove('active');
-    renderBoard();
-  });
-  document.getElementById('alltimeTab').addEventListener('click', () => {
-    activeView = 'alltime';
-    document.getElementById('alltimeTab').classList.add('active');
-    document.getElementById('todayTab').classList.remove('active');
-    renderBoard();
-  });
-
+  todayButton.addEventListener('click', () => renderBoard('today'));
+  allTimeButton.addEventListener('click', () => renderBoard('alltime'));
+  window.addEventListener('pageshow', () => renderBoard());
+  window.addEventListener('storage', () => renderBoard());
   renderBoard();
-  updateClock();
-  setInterval(updateClock, 1000);
 </script>
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

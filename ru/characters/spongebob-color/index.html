@@ -107,13 +107,14 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 <nav>
   <a class="logo" href="/" title="ToonTones"><div class="logo-mark">Tt</div><span class="logo-name">ToonTones</span></a>
   <div class="nav-right">
     <span class="lang-switch"><a href="/characters/spongebob-color/" hreflang="en">EN</a> · <a href="/es/characters/spongebob-color/" hreflang="es">ES</a> · <a href="/fr/characters/spongebob-color/" hreflang="fr">FR</a> · <a class="active" href="/ru/characters/spongebob-color/" hreflang="ru">RU</a> · <a href="/pt/characters/spongebob-color/" hreflang="pt">PT</a></span>
-    <a class="btn-play" href="/" title="Играть в цветовую игру">▶ Играть в цветовую игру</a>
+    <a class="btn-play" href="/?play=classic" title="Играть в цветовую игру">▶ Играть в цветовую игру</a>
   </div>
 </nav>
 <div class="page-wrap">
@@ -126,7 +127,7 @@
       <div class="chip"></div>
       <div class="codes"><div><b>#F9E03B</b></div><div style="color:var(--body);margin-top:6px;">RGB 249, 224, 59</div><div style="color:var(--muted);margin-top:4px;">Также встречается: #FFF359 · #F9E24D</div></div>
     </div>
-    <a class="btn-primary" href="/" title="Играть в цветовую игру">▶ Попробуйте подобрать жёлтый Губки Боба</a>
+    <a class="btn-primary" href="/?play=classic" title="Играть в цветовую игру">Играть в классическом режиме</a>
   </section>
   <section>
     <h2>HEX-код жёлтого цвета Губки Боба</h2>
@@ -151,7 +152,7 @@
   </section>
   <section>
     <h2>Сможете воспроизвести жёлтый Губки Боба по памяти?</h2>
-    <p>Знать HEX-код — одно, а воспроизвести точный оттенок по памяти — другое. В этом и идея <a href="/">ToonTones</a>, бесплатной игры на память цветов с оттенками из поп-культуры, как жёлтый Губки Боба. Вы изучаете цвет несколько секунд, он прячется, и вы воссоздаёте его ползунками тона, насыщенности и яркости. Каждый раунд оценивается от 0 до 10.</p>
+    <p>В классическом режиме игры <a href="/">ToonTones</a> подберите пять случайных цветов, регулируя тон, насыщенность и светлоту. Образец остаётся на экране, пока вы настраиваете цвет. Игра на английском.</p>
   </section>
   <section>
     <h2>FAQ о цвете Губки Боба</h2>
@@ -160,7 +161,7 @@
   <section class="cta-block">
     <h2>Проверьте свою память на цвета</h2>
     <p>HEX вы знаете — но смогут ли ваши глаза попасть в него по памяти? Играйте бесплатно в ToonTones.</p>
-    <a class="btn-primary" href="/" title="Играть в цветовую игру">▶ Играть бесплатно</a>
+    <a class="btn-primary" href="/?play=classic" title="Играть в цветовую игру">Играть в классическом режиме</a>
   </section>
   <section>
     <h2>Ещё</h2>
@@ -179,8 +180,8 @@
 </footer>
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Реклама</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Реклама</span>
+    <div class="ad-slot">
       <script type="text/javascript">atOptions = { 'key':'8a43c2b7ac7a151b70466d59e1851fd1','format':'iframe','height':50,'width':320,'params':{} };</script>
       <script type="text/javascript" src="https://www.highperformanceformat.com/8a43c2b7ac7a151b70466d59e1851fd1/invoke.js"></script>
     </div>

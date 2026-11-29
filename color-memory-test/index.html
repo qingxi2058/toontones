@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Color Memory Test — How Good Is Your Color Recall? | ToonTones</title>
-  <meta name="description" content="Take a free color memory test online. ToonTones shows you a shade, hides it, and scores how accurately you recall it with HSL sliders — five rounds, instant 0–10 score." />
+  <meta name="description" content="Take a free one-shade color memory test. Study a color for three seconds, then rebuild it with HSL sliders and get a score out of 10." />
   <meta property="og:title" content="Color Memory Test — How Good Is Your Color Recall?" />
-  <meta property="og:description" content="Test your color memory free in the browser. Study a shade, recreate it from memory, and get an instant 0–10 color recall score over five rounds." />
+  <meta property="og:description" content="Test your color memory free in the browser. Study a shade, recreate it from memory, and get a score out of 10 in the one-shade warm-up." />
   <meta property="og:url" content="https://toontones.net/color-memory-test/" />
   <meta property="og:type" content="article" />
   <meta property="og:image" content="https://toontones.net/og-image.png" />
@@ -39,7 +39,7 @@
         "name": "How is a color memory test different from a color accuracy test?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A color memory test focuses on recall — reproducing a shade from memory after it disappears. A color accuracy test focuses on precision of reproduction. ToonTones combines both: you must remember the shade and then reproduce it accurately."
+          "text": "A color memory test focuses on recall — reproducing a shade from memory after it disappears. A color accuracy test focuses on precision of reproduction. The ToonTones warm-up hides the target. The five-shade Color Accuracy Test keeps it in view."
         }
       },
       {
@@ -55,7 +55,7 @@
         "name": "What is a good color memory test score?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On the ToonTones color memory test, a score of 7.0 or above means your color recall is better than most first-time players. Scores of 8.5 or higher reflect strong visual memory seen in creative professionals. A perfect 10 means your recreation matched the hidden shade exactly."
+          "text": "A higher score means a closer match in the warm-up. A perfect 10 means your slider values matched the target. Compare your own attempts on the same screen."
         }
       },
       {
@@ -63,7 +63,7 @@
         "name": "Can you improve your color memory score?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Color memory improves with deliberate practice. Naming the color aloud before it disappears, setting hue first, and taking slightly longer to study each shade are the three fastest ways to raise your score. Most players see measurable improvement after five to ten focused rounds."
+          "text": "Try naming the color before it hides, setting the hue slider first, and keeping your display settings the same when you compare attempts."
         }
       }
     ]
@@ -127,6 +127,7 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
@@ -135,7 +136,7 @@
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/" title="Play ToonTones color memory game">▶ Take the Test</a>
+  <a class="btn-play" href="/toon-tone-game/#warmup">Try the memory warm-up</a>
 </nav>
 
 <div class="page-wrap">
@@ -145,21 +146,21 @@
   <section>
     <span class="kicker">Color Memory Test</span>
     <h1>Color Memory Test: How Good Is Your Color Recall?</h1>
-    <p class="hero-sub">A color memory test checks how well you remember a shade once it disappears. ToonTones shows you a color, hides it, then asks you to rebuild it from memory with HSL sliders — and scores how close you got, 0 to 10, over five rounds. This page is about recall first, then scoring.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Start the Free Color Memory Test</a>
+    <p class="hero-sub">Try the ToonTones memory warm-up. Study one shade for three seconds, recreate it with hue, saturation and lightness sliders, and get a score out of 10.</p>
+    <a class="btn-primary" href="/toon-tone-game/#warmup">Try the memory warm-up</a>
   </section>
 
   <section>
     <h2>What Is a Color Memory Test?</h2>
     <p>A color memory test measures your ability to hold a specific color in mind and reproduce it accurately after it is no longer visible. It sits at the intersection of two skills: visual working memory (how stably you can store the shade) and color reproduction (how precisely you can recreate it). Most casual "remember the color" games only ask you to pick the matching swatch from a row. ToonTones goes further — you rebuild the color yourself.</p>
-    <p>The test works in three steps. First, a target shade appears for you to study. Then it is hidden. Finally, you recreate it from memory using three sliders for hue, saturation, and lightness. ToonTones measures the distance between your recreation and the original color and converts it into a score from 0 to 10. Five rounds are averaged into a final color memory reading.</p>
+    <p>The test works in three steps. First, a target shade appears for you to study. Then it is hidden. Finally, you recreate it from memory using three sliders for hue, saturation, and lightness. The one-shade warm-up compares your mix with the original on a scale of 0 to 10. Classic and Daily Challenge keep their targets visible and report an average across five shades.</p>
     <p>Because you build the color instead of choosing from options, the test reflects genuine recall rather than recognition. Recognizing a color when you see it is easy; reproducing it from memory is the harder skill this test is built to measure.</p>
   </section>
 
   <section>
     <h2>Color Memory Test vs. Color Accuracy Test</h2>
     <p>These two terms are often used interchangeably, but they emphasize different things. A <a href="/color-accuracy-test/" title="Color accuracy test with HSL sliders">color accuracy test</a> focuses on how precisely you can reproduce a color — even one sitting right in front of you. A color memory test adds the recall step: the target disappears before you reproduce it, so you are working from memory alone.</p>
-    <p>ToonTones is built as both. The shade is shown, then removed, so every round tests memory; the 0–10 score then grades how accurately you reproduced it. If you want to isolate pure reproduction, study the shade slowly. If you want to stress your recall, glance quickly and commit.</p>
+    <p>Use the one-shade warm-up to practice recall. For side-by-side matching, try the five-shade Color Accuracy Test with the target in view.</p>
   </section>
 
   <section>
@@ -174,34 +175,28 @@
         <tr>
           <th>Score range</th>
           <th>What it means</th>
-          <th>Typical profile</th>
         </tr>
       </thead>
       <tbody>
         <tr class="s-perfect">
           <td>9.5 – 10.0</td>
           <td>Exceptional color recall. Your shade was almost identical to the hidden target.</td>
-          <td>Experienced designers, painters, colorists</td>
         </tr>
         <tr class="s-strong">
           <td>8.0 – 9.4</td>
           <td>Strong memory. The hue was held well; only small saturation or lightness drift.</td>
-          <td>Regular creative practitioners, photographers</td>
         </tr>
         <tr class="s-good">
           <td>6.5 – 7.9</td>
           <td>Good recall. Right color family, but brightness or vividness slipped while it was hidden.</td>
-          <td>Attentive beginners, visual arts students</td>
         </tr>
         <tr class="s-fair">
           <td>5.0 – 6.4</td>
           <td>Developing memory. Hue roughly remembered but the shade drifted toward a generic version.</td>
-          <td>Most first-time players</td>
         </tr>
         <tr class="s-base">
           <td>0 – 4.9</td>
           <td>Starting point. The remembered color landed in a different zone of color space.</td>
-          <td>No prior color training; normal start point</td>
         </tr>
       </tbody>
     </table>
@@ -264,7 +259,7 @@
       </div>
       <div class="tip-item">
         <div class="num">5</div>
-        <p><strong>Replay the same shades.</strong> Repetition trains recall. Classic mode lets you re-attempt, so you can feel your memory sharpening round over round.</p>
+        <p><strong>Replay the same shades.</strong> Repetition trains recall. Replaying Daily Challenge gives you the same five shades until 00:00 UTC.</p>
       </div>
       <div class="tip-item">
         <div class="num">6</div>
@@ -282,7 +277,7 @@
       </details>
       <details>
         <summary>How is it different from a color accuracy test?</summary>
-        <p>A color memory test focuses on recall — reproducing a shade from memory after it disappears. A color accuracy test focuses on precision. ToonTones combines both: you must remember the shade and then reproduce it accurately.</p>
+        <p>A color memory test focuses on recall — reproducing a shade from memory after it disappears. A color accuracy test focuses on precision. The ToonTones warm-up hides the target. The five-shade Color Accuracy Test keeps it in view.</p>
       </details>
       <details>
         <summary>Is the ToonTones color memory test free?</summary>
@@ -290,25 +285,25 @@
       </details>
       <details>
         <summary>What is a good color memory test score?</summary>
-        <p>A score of 7.0 or above means your color recall is better than most first-time players. Scores of 8.5 and higher reflect the strong visual memory seen in designers and creative practitioners. A perfect 10 means your recreation matched the hidden shade exactly.</p>
+        <p>A higher score means a closer match in the warm-up. A perfect 10 means your slider values matched the target. Compare your own attempts on the same screen.</p>
       </details>
       <details>
         <summary>Can you improve your color memory score?</summary>
-        <p>Yes. Naming the color aloud before it hides, setting the hue slider first, and taking slightly longer to study each shade are the three fastest ways to improve. Most players see measurable progress after five to ten focused rounds.</p>
+        <p>Try naming the color before it hides, setting the hue slider first, and keeping your display settings the same when you compare attempts.</p>
       </details>
     </div>
   </section>
 
   <section class="cta-block">
     <h2>Test Your Color Memory Now</h2>
-    <p>Study a shade, watch it vanish, and rebuild it from memory. Five rounds, one score — see how sharp your color recall really is.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Take the Free Color Memory Test</a>
+    <p>Study one shade, then rebuild it from memory. Play the full five-shade game when you want to match colors with the target in view.</p>
+    <a class="btn-primary" href="/toon-tone-game/#warmup">Try the memory warm-up</a>
   </section>
 
   <section>
     <h2>Explore More</h2>
     <div class="related-links">
-      <a class="related-link" href="/" title="Play ToonTones color memory game">Play ToonTones Now</a>
+      <a class="related-link" href="/?play=classic" title="Play ToonTones color memory game">Play Classic</a>
       <a class="related-link" href="/color-accuracy-test/" title="Color accuracy test with HSL sliders">Color Accuracy Test</a>
       <a class="related-link" href="/odd-color-out/" title="Odd color out game and color difference practice">Odd Color Out</a>
       <a class="related-link" href="/daily-color-challenge/" title="Daily color challenge on ToonTones">Daily Color Challenge</a>
@@ -339,8 +334,8 @@
 
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

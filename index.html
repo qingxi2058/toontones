@@ -84,7 +84,7 @@
         "name": "Can I share my ToonTones score?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. After a five-shade round, ToonTones creates share text and platform buttons so players can compare scores with friends."
+          "text": "Yes. After a five-shade round, ToonTones creates share text and a challenge link so friends can try the same shades."
         }
       },
       {
@@ -110,7 +110,6 @@
       --muted:   rgba(255,255,255,0.45);
       --body:    rgba(255,255,255,0.75);
       --white:   #ffffff;
-      --t: 0.25s cubic-bezier(.4,0,.2,1);
     }
 
     body {
@@ -123,28 +122,6 @@
       color: white;
     }
 
-    /* ===== ANIMATED BG ORBS ===== */
-    .bg-orbs {
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 0;
-      overflow: hidden;
-    }
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.35;
-      animation: drift 12s ease-in-out infinite alternate;
-    }
-    .orb-1 { width:520px; height:520px; background:#6c2bd9; top:-120px; left:-140px; animation-delay:0s; }
-    .orb-2 { width:420px; height:420px; background:#1e40c9; bottom:-100px; right:-100px; animation-delay:-4s; }
-    .orb-3 { width:300px; height:300px; background:#c026d3; top:40%; left:55%; animation-delay:-8s; }
-
-    @keyframes drift {
-      from { transform: translate(0,0) scale(1); }
-      to   { transform: translate(40px, 30px) scale(1.08); }
-    }
-
     /* ===== LAYOUT ===== */
     nav, main, footer { position: relative; z-index: 1; }
 
@@ -155,7 +132,6 @@
       justify-content: space-between;
       padding: 16px 28px;
       background: rgba(12,10,30,0.6);
-      backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
 
@@ -194,8 +170,6 @@
       font-family: inherit;
       cursor: pointer;
       display: flex; align-items: center; gap: 7px;
-      transition: background var(--t), border-color var(--t);
-      backdrop-filter: blur(8px);
     }
     .btn-pill:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); }
     .btn-pill.accent { background: var(--lime); color: #0c0a1e; border-color: transparent; }
@@ -207,7 +181,6 @@
       color: var(--muted); font-size: 16px;
       cursor: pointer; padding: 6px 8px;
       border-radius: 8px;
-      transition: color var(--t), background var(--t);
     }
     .btn-ghost:hover { color: white; background: var(--glass); }
 
@@ -223,34 +196,17 @@
     /* ===== GLASS CARD BASE ===== */
     .glass-card {
       background: var(--glass);
-      backdrop-filter: blur(24px);
       border: 1px solid var(--glass-b);
       border-radius: 28px;
       box-shadow: 0 32px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.1);
     }
 
     /* ===== INTRO SCREEN ===== */
-    #screenIntro { display: block; }
 
     .intro-inner { padding: 40px; }
 
-    .tag-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 
-    .badge {
-      background: linear-gradient(90deg, var(--lime), #00e5ff);
-      color: #0c0a1e;
-      font-size: 10px; font-weight: 800;
-      padding: 4px 12px; border-radius: 20px;
-      letter-spacing: 1px; text-transform: uppercase;
-    }
 
-    .btn-scores {
-      background: none; border: none;
-      color: var(--muted); font-size: 18px;
-      cursor: pointer;
-      transition: color var(--t), transform var(--t);
-    }
-    .btn-scores:hover { color: var(--lime); transform: scale(1.1); }
 
     .intro-title {
       font-size: 54px; font-weight: 800;
@@ -265,11 +221,6 @@
       background-clip: text;
     }
 
-    .intro-sub {
-      font-size: 14px; color: var(--muted);
-      line-height: 1.6; margin-bottom: 28px;
-      font-weight: 400;
-    }
 
     .intro-desc {
       font-size: 15px; color: var(--body);
@@ -290,24 +241,7 @@
       line-height: 1.4;
     }
 
-    .stat-row {
-      display: flex; align-items: center; gap: 12px;
-    }
 
-    .mode-chip {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px; padding: 8px 14px;
-      flex-shrink: 0;
-    }
-    .mode-chip span { font-size: 13px; font-weight: 600; }
-    .mode-chip small { font-size: 11px; color: var(--muted); display: block; }
-    .mode-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--lime); flex-shrink: 0;
-      box-shadow: 0 0 8px var(--lime);
-    }
 
     .scores-mini { flex: 1; display: flex; flex-direction: column; gap: 4px; }
     .score-line {
@@ -315,7 +249,6 @@
       font-size: 12.5px; color: var(--muted);
     }
     .score-num { color: white; font-weight: 700; font-size: 13px; }
-    .score-tag { color: var(--lime); font-size: 11px; margin-left: 5px; }
 
     .btn-play {
       width: 52px; height: 52px;
@@ -325,13 +258,11 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; font-weight: 700;
       box-shadow: 0 0 24px rgba(200,255,0,0.4);
-      transition: transform var(--t), box-shadow var(--t);
     }
     .btn-play:hover {
       transform: scale(1.08);
       box-shadow: 0 0 36px rgba(200,255,0,0.6);
     }
-    .btn-play svg { width:20px; height:20px; fill:none; stroke:#0c0a1e; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; }
 
     /* ===== GAME SCREEN ===== */
 
@@ -349,20 +280,7 @@
     /* TARGET COLOR fills full card top */
     .target-bg {
       position: absolute; inset: 0;
-      transition: background-color 0.5s ease;
       z-index: 0;
-    }
-
-    /* Dark gradient overlay at bottom for picker */
-    .game-wrap::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 65%;
-      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 55%, transparent 100%);
-      z-index: 1;
-      pointer-events: none;
-      border-radius: 0 0 27px 27px;
     }
 
     .game-top {
@@ -373,7 +291,6 @@
 
     .char-pill {
       background: rgba(0,0,0,0.35);
-      backdrop-filter: blur(10px);
       border: 1px solid rgba(255,255,255,0.15);
       border-radius: 20px;
       padding: 6px 14px;
@@ -383,7 +300,6 @@
 
     .round-pill {
       background: rgba(0,0,0,0.35);
-      backdrop-filter: blur(10px);
       border: 1px solid rgba(255,255,255,0.15);
       border-radius: 20px;
       padding: 6px 14px;
@@ -444,22 +360,7 @@
       user-select: none;
     }
 
-    .h-strip:focus-visible {
-      outline: 2px solid white;
-      outline-offset: 4px;
-    }
 
-    .h-handle {
-      width: 22px; height: 22px;
-      background: white;
-      border-radius: 50%;
-      position: absolute;
-      top: 50%; transform: translate(-50%, -50%);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
-      pointer-events: none;
-      z-index: 2;
-      transition: box-shadow 0.1s;
-    }
 
     .strip-hue {
       background: linear-gradient(to right,
@@ -483,18 +384,6 @@
       box-shadow: 0 4px 14px rgba(0,0,0,0.4);
     }
 
-    .btn-help-sm {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: var(--muted);
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      font-size: 15px; font-weight: 700;
-      cursor: pointer; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      transition: all var(--t);
-    }
-    .btn-help-sm:hover { background: rgba(255,255,255,0.18); color: white; }
 
     .btn-lock {
       flex: 1;
@@ -508,7 +397,6 @@
       cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 6px;
       box-shadow: 0 0 20px rgba(200,255,0,0.3);
-      transition: transform var(--t), box-shadow var(--t);
       letter-spacing: 0.3px;
     }
     .btn-lock:hover {
@@ -520,21 +408,15 @@
     .feedback-layer {
       position: absolute; inset: 0; z-index: 10;
       background: rgba(10,8,28,0.85);
-      backdrop-filter: blur(12px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 16px;
       border-radius: 27px;
-      animation: pop 0.22s ease;
     }
     .feedback-layer.show { display: flex; }
 
-    @keyframes pop {
-      from { opacity:0; transform: scale(0.96); }
-      to   { opacity:1; transform: scale(1); }
-    }
 
     .fb-heading {
       font-size: 11px; font-weight: 700;
@@ -583,7 +465,6 @@
       cursor: pointer;
       display: flex; align-items: center; gap: 6px;
       margin-top: 4px;
-      transition: background var(--t);
     }
     .btn-continue:hover { background: rgba(255,255,255,0.13); }
 
@@ -667,7 +548,6 @@
       font-family: inherit;
       cursor: pointer;
       display: flex; align-items: center; gap: 7px;
-      transition: background var(--t);
     }
     .btn-again:hover { background: rgba(255,255,255,0.12); }
 
@@ -682,7 +562,6 @@
       cursor: pointer;
       display: flex; align-items: center; gap: 7px;
       box-shadow: 0 0 20px rgba(200,255,0,0.3);
-      transition: opacity var(--t), box-shadow var(--t);
     }
     .btn-share:hover { opacity: 0.88; box-shadow: 0 0 32px rgba(200,255,0,0.5); }
 
@@ -697,33 +576,17 @@
       cursor: pointer;
       display: flex; align-items: center; gap: 7px;
       box-shadow: 0 0 20px rgba(255,68,204,0.3);
-      transition: opacity var(--t), box-shadow var(--t);
     }
     .btn-poster:hover { opacity: 0.88; box-shadow: 0 0 32px rgba(255,68,204,0.5); }
 
     .result-actions .btn-again,
     .result-actions .btn-share,
-    .result-actions .btn-poster,
-    .result-actions .btn-challenge {
+    .result-actions .btn-poster {
       padding: 12px 12px;
       font-size: 13px;
       white-space: nowrap;
     }
 
-    .btn-challenge {
-      background: linear-gradient(135deg, #00e5ff 0%, #1B98E0 100%);
-      color: #0c0a1e;
-      border: none;
-      padding: 12px 26px;
-      border-radius: 24px;
-      font-size: 14px; font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-      display: flex; align-items: center; gap: 7px;
-      box-shadow: 0 0 20px rgba(0,229,255,0.3);
-      transition: opacity var(--t), box-shadow var(--t);
-    }
-    .btn-challenge:hover { opacity: 0.88; box-shadow: 0 0 32px rgba(0,229,255,0.5); }
 
     /* Challenge result banner */
     .challenge-result {
@@ -750,12 +613,6 @@
       display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
       margin-top: 10px;
     }
-    .share-platforms-label {
-      width: 100%; text-align: center;
-      font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.35);
-      text-transform: uppercase; letter-spacing: 0.08em;
-      margin-bottom: 2px;
-    }
     .btn-platform {
       display: flex; align-items: center; gap: 6px;
       padding: 8px 16px;
@@ -766,7 +623,6 @@
       font-size: 12px; font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      transition: background var(--t), border-color var(--t);
       white-space: nowrap;
     }
     .btn-platform:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); }
@@ -774,7 +630,6 @@
     .btn-platform.x-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
     .btn-platform.whatsapp-btn:hover { background: rgba(37,211,102,0.15); border-color: rgba(37,211,102,0.4); }
     .btn-platform.threads-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
-    .btn-platform.copy-btn:hover { background: rgba(200,255,0,0.1); border-color: rgba(200,255,0,0.35); }
 
     /* Challenge banner on game screen */
     .challenge-banner {
@@ -807,44 +662,7 @@
     .f-sep { opacity: 0.3; }
     .f-brand { color: var(--lime); font-weight: 700; }
 
-    /* ===== BOTTOM BADGE ===== */
-    .site-badge {
-      position: fixed; bottom: 22px; left: 22px;
-      background: rgba(200,255,0,0.1);
-      border: 1.5px solid rgba(200,255,0,0.3);
-      color: var(--lime);
-      padding: 7px 16px; border-radius: 24px;
-      font-size: 12.5px; font-weight: 700;
-      display: flex; align-items: center; gap: 7px;
-      cursor: pointer; z-index: 100;
-      backdrop-filter: blur(8px);
-      transition: background var(--t);
-    }
-    .site-badge:hover { background: rgba(200,255,0,0.18); }
-
-    /* ===== TICKER ===== */
-    .ticker {
-      position: fixed; bottom: 26px; right: 0;
-      width: 260px; overflow: hidden;
-      font-size: 11.5px; color: rgba(255,255,255,0.25);
-      font-style: italic; pointer-events: none;
-      mask-image: linear-gradient(to right, transparent, rgba(0,0,0,0.8) 20%, rgba(0,0,0,0.8) 80%, transparent);
-    }
-    .ticker-inner {
-      display: inline-flex; gap: 36px; white-space: nowrap;
-      animation: ticker 20s linear infinite;
-    }
-    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
     /* ===== MODAL ===== */
-    .modal-bg {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.65);
-      backdrop-filter: blur(8px);
-      z-index: 300;
-      display: none; align-items: center; justify-content: center;
-    }
-    .modal-bg.open { display: flex; }
 
     .modal {
       background: #1a1636;
@@ -878,8 +696,6 @@
       .btn-pill { padding: 7px 12px; font-size: 12px; white-space: nowrap; }
       .logo-name { font-size: 15px; }
       .logo-mark { width: 32px; height: 32px; font-size: 14px; }
-      /* 手机导航按钮只保留图标，隐藏文字 */
-      .btn-pill.accent .btn-text { display: none; }
 
       /* Cards */
       .card-wrap { max-width: 100%; }
@@ -889,13 +705,10 @@
       /* Typography */
       .intro-title { font-size: 38px; letter-spacing: -1.5px; }
       .intro-desc  { font-size: 14px; }
-      .intro-sub   { font-size: 13px; }
       .result-title { font-size: 32px; }
       .score-hero   { font-size: 60px; }
 
       /* Bottom row */
-      .stat-row { gap: 8px; }
-      .mode-chip { padding: 7px 10px; }
       .btn-play  { width: 46px; height: 46px; }
 
       /* Game card */
@@ -909,10 +722,8 @@
       /* Picker */
       .picker-panel { padding: 14px 14px 18px; gap: 9px; }
       .h-strip  { height: 10px; }
-      .h-handle { width: 20px; height: 20px; }
       .btn-lock { font-size: 13px; height: 38px; }
       .selected-swatch { width: 34px; height: 34px; border-radius: 8px; }
-      .btn-help-sm { width: 34px; height: 34px; font-size: 13px; }
 
       /* Result grid */
       .round-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -922,45 +733,34 @@
       .fb-swatch { width: 60px; height: 60px; border-radius: 12px; }
       .fb-score-num { font-size: 44px; }
 
-      /* Hide fixed badge on mobile (overlaps content) */
-      .site-badge { display: none; }
 
       /* Footer */
       footer { font-size: 11px; gap: 6px 12px; padding: 14px 16px; }
     }
 
-    /* Reduce motion & perf on mobile */
-    @media (max-width: 520px), (prefers-reduced-motion: reduce) {
-      .orb { animation: none; }
-    }
 
     /* Tiny screens (< 360px) */
     @media (max-width: 360px) {
       .intro-title { font-size: 32px; }
-      .nav-right .btn-pill { display: none; }
       .btn-ghost { font-size: 15px; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
+  <link rel="stylesheet" href="/assets/game-ui.css">
+  <script src="/assets/local-scores.js"></script>
 </head>
-<body>
-
-<!-- BG ORBS -->
-<div class="bg-orbs">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
+<body class="home-page">
 
 <!-- ===== NAV ===== -->
 <nav>
-  <div class="logo" id="logoBtn">
-    <div class="logo-mark">Tt</div>
+  <a class="logo" href="/">
+    <span class="logo-mark" aria-hidden="true">Tt</span>
     <span class="logo-name">ToonTones</span>
-  </div>
+  </a>
   <div class="nav-right">
-    <button class="btn-pill accent" id="btnNavPlay" aria-label="Play Now" onclick="startGame()">▶ <span class="btn-text">Play Now</span></button>
-    <button class="btn-ghost" id="soundBtn" title="Toggle sound">🔊</button>
-    <button class="btn-ghost" title="About" onclick="document.getElementById('helpModal').classList.add('open')">?</button>
+    <button class="btn-pill" id="btnPause" type="button" hidden>Pause</button>
+    <button class="btn-ghost" id="soundBtn" type="button" aria-label="Sound" aria-pressed="false" title="Sound off">🔇</button>
+    <button class="btn-ghost" id="navHelp" type="button" aria-haspopup="dialog">Help</button>
   </div>
 </nav>
 
@@ -971,52 +771,17 @@
     <!-- INTRO SCREEN -->
     <div id="screenIntro" class="screen active glass-card">
       <div class="intro-inner">
-        <div class="tag-row">
-          <span class="badge">Daily Challenge</span>
-          <button class="btn-scores" id="trophyBtn" title="Best scores">★</button>
-        </div>
-
         <h1 class="intro-title">ToonTones<br><em>Color Memory Game</em></h1>
-        <p class="intro-sub">Or do they?</p>
-
-        <p class="intro-desc">
-          Five shades from pop culture legend. No clues. No hints.
-          Just you, three sliders, and the color memory you never knew you had.
-          Get as close as you can.
-        </p>
-
-        <hr class="divider" />
-
+        <p class="intro-desc" id="introInstructions">Match the target color with three sliders. Play five shades to see your score.</p>
         <p class="intro-mode-note" id="introModeNote" hidden></p>
-        <div class="stat-row">
-          <div class="mode-chip">
-            <div class="mode-dot"></div>
-            <div>
-              <span id="introModeName">Classic</span>
-              <small id="introModeDetail">∞ replays</small>
-            </div>
-          </div>
-
-          <div class="scores-mini">
-            <div class="score-line">
-              <span>Today's best</span>
-              <span>
-                <span class="score-num" id="todayScore">—</span>
-                <span class="score-tag" id="todayTag"></span>
-              </span>
-            </div>
-            <div class="score-line">
-              <span>All-time</span>
-              <span>
-                <span class="score-num" id="alltimeScore">—</span>
-                <span class="score-tag" id="alltimeTag"></span>
-              </span>
-            </div>
-          </div>
-
-          <button class="btn-play" id="btnStart" aria-label="Play Now">
-            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
+        <div class="intro-actions">
+          <button class="btn-play" id="btnStart" type="button">Play Classic</button>
+          <a class="btn-pill" id="dailyEntry" href="/?mode=daily">Play Daily Challenge</a>
+        </div>
+        <div class="scores-mini" id="introScores" hidden>
+          <div class="score-line" id="todayLine" hidden><span>Today's best</span><strong class="score-num" id="todayScore"></strong></div>
+          <div class="score-line"><span>All-time best</span><strong class="score-num" id="alltimeScore"></strong></div>
+          <a class="record-link" href="/tone-legends/">Your Tone Legends records</a>
         </div>
       </div>
     </div>
@@ -1026,59 +791,50 @@
       <div class="game-wrap" id="gameWrap">
 
         <!-- Target color fill -->
-        <div class="target-bg" id="targetBg"></div>
+        <div class="target-bg" id="targetBg" aria-hidden="true"></div>
+        <div class="target-bg" id="previousTarget" aria-hidden="true" hidden></div>
 
         <!-- Challenge banner (shown when playing a challenge link) -->
         <div class="challenge-banner" id="challengeBanner"></div>
 
         <!-- Top bar -->
         <div class="game-top">
-          <div class="char-pill" id="charPill">Loading…</div>
-          <div class="round-pill" id="roundPill">1 / 5</div>
+          <div class="char-pill" id="charPill"></div>
+          <div class="round-pill" id="roundPill" aria-live="polite"></div>
         </div>
 
         <!-- Center prompt -->
         <div class="game-cta">
-          <div class="cta-label">Find the exact shade</div>
-          <div class="cta-main">Mix it. Match it.<br>Lock it in.</div>
+          <div class="game-instructions">
+            <h2 class="cta-main" id="gamePrompt" tabindex="-1">Match this color</h2>
+            <p class="cta-label">Adjust the sliders, then lock in.</p>
+          </div>
         </div>
 
         <!-- Picker panel -->
         <div class="picker-panel" id="pickerPanel">
-          <!-- Hue -->
-          <div class="slider-row">
-            <span class="slider-tag">H</span>
-            <div class="h-strip strip-hue" id="hueStrip" role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" aria-valuenow="180">
-              <div class="h-handle" id="hueHandle" style="left:50%"></div>
-            </div>
-          </div>
-          <!-- Sat -->
-          <div class="slider-row">
-            <span class="slider-tag">S</span>
-            <div class="h-strip" id="satStrip" role="slider" tabindex="0" aria-label="Saturation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
-              <div class="h-handle" id="satHandle" style="left:80%"></div>
-            </div>
-          </div>
-          <!-- Light -->
-          <div class="slider-row">
-            <span class="slider-tag">L</span>
-            <div class="h-strip" id="lightStrip" role="slider" tabindex="0" aria-label="Lightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <div class="h-handle" id="lightHandle" style="left:50%"></div>
-            </div>
-          </div>
+          <label class="slider-row" for="hueStrip">
+            <span class="slider-tag">Hue</span>
+            <input class="h-strip strip-hue" id="hueStrip" type="range" min="0" max="360" value="180" />
+          </label>
+          <label class="slider-row" for="satStrip">
+            <span class="slider-tag">Saturation</span>
+            <input class="h-strip" id="satStrip" type="range" min="0" max="100" value="70" />
+          </label>
+          <label class="slider-row" for="lightStrip">
+            <span class="slider-tag">Lightness</span>
+            <input class="h-strip" id="lightStrip" type="range" min="0" max="100" value="50" />
+          </label>
 
           <div class="picker-bottom">
-            <div class="selected-swatch" id="selectedSwatch"></div>
-            <button class="btn-help-sm" id="btnHelp" aria-label="How to play">?</button>
-            <button class="btn-lock" id="btnConfirm">
-              Lock it in ✓
-            </button>
+            <span class="mix-preview"><span class="selected-swatch" id="selectedSwatch"></span>Your mix</span>
+            <button class="btn-lock" id="btnConfirm" type="button">Lock in</button>
           </div>
         </div>
 
         <!-- Per-round feedback overlay -->
-        <div class="feedback-layer" id="feedbackLayer">
-          <div class="fb-heading">How close were you?</div>
+        <div class="feedback-layer" id="feedbackLayer" inert>
+          <h2 class="fb-heading">Your shade score</h2>
           <div class="fb-swatches">
             <div class="fb-box">
               <div class="fb-swatch" id="fbGuess"></div>
@@ -1087,12 +843,12 @@
             <div class="fb-arrow">→</div>
             <div class="fb-box">
               <div class="fb-swatch" id="fbTarget"></div>
-              <span class="fb-box-label">The answer</span>
+              <span class="fb-box-label">Target shade</span>
             </div>
           </div>
           <div class="fb-score-num" id="fbScoreNum">0.0</div>
-          <div class="fb-score-denom">out of 10</div>
-          <button class="btn-continue" id="btnNext" aria-describedby="fbScoreNum fbScoreDenom">
+          <div class="fb-score-denom" id="fbScoreDenom">out of 10</div>
+          <button class="btn-continue" type="button" id="btnNext" aria-describedby="fbScoreNum fbScoreDenom">
             Next shade →
           </button>
         </div>
@@ -1102,29 +858,34 @@
     <!-- RESULT SCREEN -->
     <div id="screenResult" class="screen glass-card">
       <div class="result-inner">
-        <div class="result-icon" id="resultEmoji">🎨</div>
-        <div class="result-title">That's a wrap.</div>
-        <div class="result-sub" id="resultSub">Here's your color vision report</div>
+        <div class="result-icon" id="resultEmoji" aria-hidden="true">🎨</div>
+        <h2 class="result-title" id="resultHeading" tabindex="-1">Round complete</h2>
+        <p class="result-sub" id="resultSub">Your average across five shades</p>
 
         <div class="score-hero" id="finalScore">0.00</div>
         <div class="score-max">/ 10 color accuracy score</div>
 
-        <div class="round-grid" id="roundGrid"></div>
+
 
         <!-- Challenge result comparison (shown when finished a challenge) -->
         <div class="challenge-result" id="challengeResult"></div>
 
         <hr class="divider" />
         <div class="result-actions">
-          <button class="btn-again" id="btnAgain">↺ Try Again</button>
-          <button class="btn-challenge" id="btnChallenge">Challenge 🎯</button>
-          <button class="btn-share" id="btnShare">Share Results ↗</button>
-          <button class="btn-poster" id="btnPoster">Save Poster 🎨</button>
+          <button class="btn-share" id="btnAgain" type="button">Play again</button>
+          <button class="btn-again" id="btnChallenge" type="button">Copy challenge link</button>
         </div>
-
-        <!-- Platform share row -->
-        <div class="share-platforms">
-          <div class="share-platforms-label">Share on</div>
+        <p class="share-status" id="shareStatus" role="status"></p>
+        <textarea id="shareFallback" rows="3" readonly aria-label="Text to copy" hidden></textarea>
+        <details class="result-disclosure" id="roundDetails">
+          <summary>See all five shades</summary>
+          <div class="round-grid" id="roundGrid"></div>
+        </details>
+        <details class="result-disclosure" id="shareDetails">
+          <summary>More ways to share</summary>
+          <div class="share-platforms">
+            <button class="btn-platform" id="btnShare" type="button">Share score</button>
+            <button class="btn-platform" id="btnPoster" type="button">Save poster</button>
           <button class="btn-platform x-btn" id="btnShareX" title="Share on X">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.255 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             X
@@ -1137,11 +898,9 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             WhatsApp
           </button>
-          <button class="btn-platform copy-btn" id="btnCopyLink" title="Copy link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-            Copy Link
-          </button>
-        </div>
+          </div>
+        </details>
+        <a class="record-link" href="/tone-legends/">Your Tone Legends records</a>
       </div>
     </div>
 
@@ -1149,7 +908,7 @@
 </main>
 
 <!-- ===== SEO CONTENT ===== -->
-<section style="max-width:780px;margin:0 auto;padding:8px 24px 56px;color:rgba(255,255,255,0.82);line-height:1.7;font-size:0.98rem;">
+<section class="home-guide" style="max-width:780px;margin:0 auto;padding:8px 24px 56px;color:rgba(255,255,255,0.82);line-height:1.7;font-size:0.98rem;">
   <h2 style="font-size:1.6rem;font-weight:900;letter-spacing:-0.5px;color:#fff;margin:0 0 14px;">About the ToonTones Color Memory Game</h2>
   <p style="margin:0 0 16px;">ToonTones is a free <strong>color memory game</strong> that doubles as a quick <a href="/color-memory-test/" title="Color memory test — how good is your color recall" style="color:#00e5ff;">color memory test</a>. You study a target shade and match it using hue, saturation, and lightness sliders. Every round is scored from 0 to 10 so you can see exactly how sharp your color recall is — no signup, no download, instant play in any browser.</p>
 
@@ -1157,10 +916,10 @@
   <p style="margin:0 0 16px;">Unlike games where you just pick the matching swatch, ToonTones makes you reproduce the color yourself. The homepage is the playable round. The <a href="/color-memory-test/" title="Color memory test — how good is your color recall" style="color:#00e5ff;">Color Memory Test</a> page explains how to practice recalling a shade after it disappears. The <a href="/color-accuracy-test/" title="Color accuracy test with HSL sliders" style="color:#00e5ff;">Color Accuracy Test</a> page explains the scoring side: how precisely your final HSL match lands. If you prefer side-by-side visual scanning instead of hidden-shade recall, use the <a href="/odd-color-out/" title="Odd color out game on ToonTones" style="color:#00e5ff;">Odd Color Out</a> guide.</p>
 
   <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">Classic, Daily Challenge &amp; Tone Legends</h3>
-  <p style="margin:0 0 16px;">Play <strong>Classic</strong> mode for unlimited replays, take the <a href="/daily-color-challenge/" title="Daily color challenge on ToonTones" style="color:#00e5ff;">Daily Color Challenge</a> for a shared set that resets at 00:00 UTC, or climb the <a href="/tone-legends/" title="Tone Legends game leaderboard on ToonTones" style="color:#00e5ff;">Tone Legends game</a> leaderboard to compare your color memory against other players. Some players search for it as <a href="/tone-legends/" title="Legends tone leaderboard on ToonTones" style="color:#00e5ff;">legends tone</a>; it is the same ToonTones ranking and score-tier page. If you are chasing the rarest scores, the <a href="/top-100-tone-legends/" title="Top 100 Tone Legends leaderboard guide" style="color:#00e5ff;">Top 100 Tone Legends</a> guide explains what the top tier means. If you only want one next step, play here first, then branch into the guide that matches the skill you want to improve.</p>
+  <p style="margin:0 0 16px;">Play <strong>Classic</strong> mode for unlimited replays, take the <a href="/daily-color-challenge/" title="Daily color challenge on ToonTones" style="color:#00e5ff;">Daily Color Challenge</a> for a shared set that resets at 00:00 UTC, or visit the <a href="/tone-legends/" title="Tone Legends game leaderboard on ToonTones" style="color:#00e5ff;">Tone Legends game</a> leaderboard to see your local best and score tiers. Some players search for it as <a href="/tone-legends/" title="Legends tone leaderboard on ToonTones" style="color:#00e5ff;">legends tone</a>; it is the same ToonTones ranking and score-tier page. If you are chasing the rarest scores, the <a href="/top-100-tone-legends/" title="Top 100 Tone Legends leaderboard guide" style="color:#00e5ff;">Top 100 Tone Legends</a> guide explains what the top tier means. If you only want one next step, play here first, then branch into the guide that matches the skill you want to improve.</p>
 
   <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">Who plays ToonTones</h3>
-  <p style="margin:0;">Designers, photographers, and artists use it to sharpen color recall, while everyone else just enjoys a fast, satisfying brain game. Whether you call it a color memory game, a color recall test, or a toon-tone color find game, the goal is the same: get as close to the hidden shade as your eyes can manage.</p>
+  <p style="margin:0;">Designers, photographers, and artists use it to sharpen color recall, while everyone else just enjoys a fast, satisfying brain game. Whether you call it a color memory game, a color recall test, or a toon-tone color find game, the goal is the same: get as close to the target shade as your eyes can manage.</p>
 
   <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">Featured around the web</h3>
   <p style="margin:0;">Toon Tone and ToonTones are now appearing in product directories, game listings, and community posts. See the curated <a href="/web-mentions/" title="ToonTones featured and press references" style="color:#00e5ff;">featured and press references</a>.</p>
@@ -1188,29 +947,16 @@
   <a href="/video-game-color-guessing-game/" title="Video game color guessing game">Video Game Colors</a>
   <a href="/how-to-score-color-memory-game/" title="How ToonTones scores color memory">Scoring Guide</a>
   <a href="/web-mentions/" title="ToonTones featured and press references">Featured</a>
-  <a href="javascript:void(0)" onclick="document.getElementById('privacyModal').classList.add('open')">Privacy</a>
+  <button class="footer-button" id="privacyButton" type="button" aria-haspopup="dialog">Privacy</button>
   <a href="https://findly.tools/toontones?utm_source=toontones" target="_blank" style="display:inline-block; margin-top:16px;">
     <img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="150" />
   </a>
 </footer>
 
-<!-- ===== BOTTOM BADGE ===== -->
-<div class="site-badge" id="siteBadge">
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-  </svg>
-  toontones.net
-</div>
-
-<!-- ===== TICKER ===== -->
-<div class="ticker">
-  <div class="ticker-inner" id="tickerInner"></div>
-</div>
-
 <!-- ===== PRIVACY MODAL ===== -->
-<div class="modal-bg" id="privacyModal">
+<dialog class="modal-dialog" id="privacyModal" aria-labelledby="privacyTitle">
   <div class="modal">
-    <div class="modal-title">Privacy 🔒</div>
+    <h2 class="modal-title" id="privacyTitle">Privacy</h2>
     <div class="modal-body">
       <p>ToonTones respects your privacy.</p>
       <br>
@@ -1220,26 +966,26 @@
       <br>
       <p>Your color memories stay yours. 🎨</p>
     </div>
-    <button class="btn-modal-close" onclick="document.getElementById('privacyModal').classList.remove('open')">Got it</button>
+    <form method="dialog"><button class="btn-modal-close" autofocus>Done</button></form>
   </div>
-</div>
+</dialog>
 
 <!-- ===== HELP MODAL ===== -->
-<div class="modal-bg" id="helpModal">
+<dialog class="modal-dialog" id="helpModal" aria-labelledby="helpTitle">
   <div class="modal">
-    <div class="modal-title">How it works 🎨</div>
+    <h2 class="modal-title" id="helpTitle">How to play</h2>
     <div class="modal-body">
       <p>A legendary color fills the screen. Your job: <strong>mix an exact match</strong> using three sliders.</p>
       <br>
       <p><strong>H — Hue</strong> &nbsp;The color family (red, cyan, violet…)</p>
       <p><strong>S — Saturation</strong> &nbsp;How vivid vs. washed out</p>
-      <p><strong>L — Lightness</strong> &nbsp;Bright white to deep black</p>
+      <p><strong>L — Lightness</strong> &nbsp;Deep black to bright white</p>
       <br>
-      <p>Hit <strong>Lock it in</strong> when you're confident. Score 0–10 based on proximity. Five rounds. One shot at glory.</p>
+      <p>Hit <strong>Lock in</strong> to score your mix. Match five shades to get your average out of 10.</p>
     </div>
-    <button class="btn-modal-close" id="btnModalClose">Let's go</button>
+    <form method="dialog"><button class="btn-modal-close" autofocus>Done</button></form>
   </div>
-</div>
+</dialog>
 
 <script>
   // =============================================
@@ -1258,24 +1004,18 @@
     { name: '🍄 The italian hero',         color: '#E52521' },
   ];
 
-  const TICKER_MSGS = [
-    'Five shades. Zero excuses.',
-    'Your eyes never lie — or do they?',
-    'The rarest skill: color memory.',
-    'Beat your own record.',
-    'toontones.net',
-    'What shade is that, exactly?',
-  ];
-
   // =============================================
   // STATE
   // =============================================
-  let H = 180, S = 70, L = 50;
   let round = 0, roundData = [], gameChars = [];
-  let soundOn = true, activeStrip = null;
+  let soundOn = false;
+  let stage = 'intro';
+  let runMode = null;
+  let shareRequest = 0;
+  let mixSaveTimer;
+  const byId = id => document.getElementById(id);
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   let isChallengeMode = false, isDailyMode = false, challengeTargetScore = null;
-  const STORAGE_KEY = 'toontones';
-  const LEGACY_STORAGE_KEY = ['ton', 'tones'].join('');
 
   function trackAnalytics(eventName, parameters = {}) {
     if (typeof window.gtag !== 'function') return;
@@ -1318,96 +1058,46 @@
   // =============================================
   // PICKER UI
   // =============================================
-  const pickerSliders = [
-    { id: 'hueStrip', handleId: 'hueHandle', max: 360, unit: ' degrees', read: () => H, write: value => { H = value; } },
-    { id: 'satStrip', handleId: 'satHandle', max: 100, unit: '%', read: () => S, write: value => { S = value; } },
-    { id: 'lightStrip', handleId: 'lightHandle', max: 100, unit: '%', read: () => L, write: value => { L = value; } },
-  ];
+  const sliders = ['hueStrip', 'satStrip', 'lightStrip'].map(byId);
+  const readMix = () => sliders.map(slider => Number(slider.value));
 
-  function refreshPicker() {
-    for (const slider of pickerSliders) {
-      const value = slider.read();
-      const strip = document.getElementById(slider.id);
-      strip.setAttribute('aria-valuenow', value);
-      strip.setAttribute('aria-valuetext', value + slider.unit);
-      document.getElementById(slider.handleId).style.left = (value / slider.max * 100).toFixed(1) + '%';
+  function updateMix() {
+    const [h, s, l] = readMix();
+    byId('selectedSwatch').style.background = hslToHex(h, s, l);
+    sliders[1].style.setProperty('--track', `linear-gradient(to right, hsl(${h},0%,${l}%), hsl(${h},100%,${l}%))`);
+    sliders[2].style.setProperty('--track', `linear-gradient(to right, hsl(${h},${s}%,0%), hsl(${h},${s}%,50%) 50%, hsl(${h},${s}%,100%))`);
+  }
+
+  function setMix(values) {
+    sliders.forEach((slider, index) => { slider.value = values[index]; });
+    updateMix();
+  }
+
+  function motion(element, frames, durationProperty = '--motion-fast') {
+    element.getAnimations().forEach(animation => animation.cancel());
+    if (motionPreference.matches) return null;
+    const root = getComputedStyle(document.documentElement);
+    const duration = parseFloat(root.getPropertyValue(durationProperty));
+    return element.animate(frames, { duration, easing: root.getPropertyValue('--motion-ease').trim() });
+  }
+
+  function reveal(element, durationProperty) {
+    return motion(element, [{ opacity: .45, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], durationProperty);
+  }
+
+  function showScreen(id, animate = true) {
+    for (const screen of document.querySelectorAll('main .screen')) {
+      screen.classList.toggle('active', screen.id === id);
     }
-
-    const hex = hslToHex(H, S, L);
-    document.getElementById('selectedSwatch').style.background = hex;
-
-    document.getElementById('satStrip').style.background =
-      `linear-gradient(to right, hsl(${H},0%,${L}%), hsl(${H},100%,${L}%))`;
-
-    document.getElementById('lightStrip').style.background =
-      `linear-gradient(to right, hsl(${H},${S}%,0%), hsl(${H},${S}%,50%) 50%, hsl(${H},${S}%,100%))`;
+    byId('btnPause').hidden = id !== 'screenGame';
+    document.body.classList.toggle('playing', id === 'screenGame');
+    if (animate) reveal(byId(id), '--motion-reveal');
   }
 
-  function stripPct(stripEl, clientX) {
-    const r = stripEl.getBoundingClientRect();
-    return Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+  function keepInView(element) {
+    element.focus({ preventScroll: true });
+    element.scrollIntoView({ block: 'nearest' });
   }
-
-  function handleMove(e) {
-    if (!activeStrip) return;
-    const cx = e.touches ? e.touches[0].clientX : e.clientX;
-    const strip = document.getElementById(activeStrip.id);
-    setPickerValue(activeStrip, Math.round(stripPct(strip, cx) * activeStrip.max));
-  }
-
-  function setPickerValue(slider, value) {
-    slider.write(Math.max(0, Math.min(slider.max, value)));
-    refreshPicker();
-  }
-
-  function handleSliderKey(event, slider) {
-    const value = slider.read();
-    let next;
-    switch (event.key) {
-      case 'ArrowLeft':
-      case 'ArrowDown': next = value - 1; break;
-      case 'ArrowRight':
-      case 'ArrowUp': next = value + 1; break;
-      case 'Home': next = 0; break;
-      case 'End': next = slider.max; break;
-      default: return;
-    }
-    event.preventDefault();
-    setPickerValue(slider, next);
-  }
-
-  for (const slider of pickerSliders) {
-    const strip = document.getElementById(slider.id);
-    const down = event => {
-      activeStrip = slider;
-      handleMove(event);
-      event.preventDefault();
-    };
-    strip.addEventListener('mousedown', down);
-    strip.addEventListener('touchstart', down, { passive: false });
-    strip.addEventListener('keydown', event => handleSliderKey(event, slider));
-  }
-  document.addEventListener('mousemove',  handleMove);
-  document.addEventListener('touchmove',  handleMove, { passive: false });
-  document.addEventListener('mouseup',    () => activeStrip = null);
-  document.addEventListener('touchend',   () => activeStrip = null);
-  document.addEventListener('touchcancel', () => activeStrip = null);
-
-  // =============================================
-  // SCREEN SWITCHING
-  // =============================================
-  const SCREENS = ['screenIntro', 'screenGame', 'screenResult'];
-
-  function showScreen(id) {
-    SCREENS.forEach(s => {
-      document.getElementById(s).style.display = 'none';
-    });
-    document.getElementById(id).style.display = 'block';
-  }
-
-  // Init: hide game + result on load
-  document.getElementById('screenGame').style.display   = 'none';
-  document.getElementById('screenResult').style.display = 'none';
 
   // =============================================
   // GAME FLOW
@@ -1438,122 +1128,127 @@
     return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
   }
 
-  function startGame(challengeData = null) {
-    if (challengeData?.mode === 'daily') {
-      gameChars = seededShuffle(PALETTE, dailySeed()).slice(0, 5);
-      isChallengeMode = false;
-      isDailyMode = true;
-      challengeTargetScore = null;
-    } else if (challengeData) {
-      gameChars = challengeData.indices.map(i => PALETTE[i]);
-      isChallengeMode = true;
-      isDailyMode = false;
-      challengeTargetScore = challengeData.score;
-    } else {
-      gameChars = shuffle(PALETTE).slice(0, 5);
-      isChallengeMode = false;
-      isDailyMode = false;
-      challengeTargetScore = null;
-    }
-    const gameMode = isDailyMode ? 'daily' : isChallengeMode ? 'challenge' : 'classic';
-    trackAnalytics('play_start', { game_mode: gameMode });
-    if (isDailyMode) trackAnalytics('daily_challenge_start');
-    round = 0; roundData = [];
-    // Reset picker
-    H = 180; S = 70; L = 50;
-    refreshPicker();
-    hideFeedback();
-
-    // Show/hide challenge banner
-    const banner = document.getElementById('challengeBanner');
-    if (isChallengeMode) {
-      banner.textContent = `🎯 Beat ${challengeTargetScore.toFixed(2)} to win!`;
-      banner.classList.add('active');
-    } else if (isDailyMode) {
-      banner.textContent = `📅 Daily challenge: shared five shades · resets at 00:00 UTC.`;
-      banner.classList.add('active');
-    } else {
-      banner.classList.remove('active');
-    }
-
-    showScreen('screenGame');
-    setupRound();
+  function gameMode() {
+    return isDailyMode ? 'daily' : isChallengeMode ? 'challenge' : 'classic';
   }
 
-  function setupRound() {
-    const c = gameChars[round];
-    document.getElementById('targetBg').style.background = c.color;
-    document.getElementById('charPill').textContent  = c.name;
-    document.getElementById('roundPill').textContent = `${round + 1} / 5`;
-    document.getElementById('hueStrip').focus({ preventScroll: true });
+  function startGame(mode = null, animate = true) {
+    runMode = mode?.mode === 'daily' ? { mode: 'daily', seed: mode.seed ?? dailySeed() } : mode;
+    isDailyMode = mode?.mode === 'daily';
+    isChallengeMode = Boolean(mode && !isDailyMode);
+    challengeTargetScore = isChallengeMode ? mode.score : null;
+    if (isDailyMode) {
+      gameChars = seededShuffle(PALETTE, runMode.seed).slice(0, 5);
+    } else if (isChallengeMode) {
+      gameChars = mode.indices.map(index => PALETTE[index]);
+    } else {
+      gameChars = shuffle(PALETTE).slice(0, 5);
+    }
+    trackAnalytics('play_start', { game_mode: gameMode() });
+    if (isDailyMode) trackAnalytics('daily_challenge_start');
+    stage = 'mix';
+    round = 0;
+    roundData = [];
+    shareRequest++;
+    setMix([180, 70, 50]);
+    hideFeedback();
+    showScreen('screenGame', animate);
+    setupRound(false);
+    if (animate) keepInView(byId('gamePrompt'));
+    saveRun();
+  }
+
+  function setupRound(animate) {
+    const shade = gameChars[round];
+    const target = byId('targetBg');
+    const previous = byId('previousTarget');
+    const oldColor = target.style.backgroundColor;
+    target.style.backgroundColor = shade.color;
+    previous.hidden = true;
+    if (animate && !motionPreference.matches && oldColor !== target.style.backgroundColor) {
+      previous.style.backgroundColor = oldColor;
+      previous.hidden = false;
+      const fade = motion(previous, [{ opacity: 1 }, { opacity: 0 }]);
+      if (fade) fade.onfinish = () => { previous.hidden = true; };
+    }
+
+    byId('charPill').textContent = shade.name;
+    byId('roundPill').textContent = `Shade ${round + 1} / 5`;
+    const banner = byId('challengeBanner');
+    banner.textContent = isChallengeMode ? `Score to beat: ${challengeTargetScore.toFixed(2)}` : isDailyMode ? 'Daily Challenge' : '';
+    banner.classList.toggle('active', isChallengeMode || isDailyMode);
   }
 
   function submitGuess() {
-    const guess  = hslToHex(H, S, L);
+    if (stage !== 'mix') return;
+    const guess = hslToHex(...readMix());
     const target = gameChars[round].color;
-    const score  = colorScore(guess, target);
+    const score = colorScore(guess, target);
+    stage = 'feedback';
     roundData.push({ char: gameChars[round], guess, score });
-    if (round === 0) {
-      trackAnalytics('first_round_complete', {
-        game_mode: isDailyMode ? 'daily' : isChallengeMode ? 'challenge' : 'classic'
-      });
-    }
+    if (round === 0) trackAnalytics('first_round_complete', { game_mode: gameMode() });
     showFeedback(guess, target, score);
-    // Three-tier audio feedback: great / ok / miss
-    if (score >= 8)      { tone(700, 0.18); setTimeout(() => tone(940, 0.22), 120); }
-    else if (score >= 5) { tone(560, 0.24); }
-    else                 { tone(260, 0.30); }
+    saveRun();
+    tone(score >= 8 ? 700 : score >= 5 ? 560 : 330, .18);
   }
 
-  function showFeedback(guess, target, score) {
-    document.getElementById('fbGuess').style.background  = guess;
-    document.getElementById('fbTarget').style.background = target;
+  function scoreClass(score) {
+    return score >= 8 ? 'score-high' : score >= 5 ? 'score-mid' : 'score-low';
+  }
 
-    const numEl = document.getElementById('fbScoreNum');
-    numEl.textContent = score.toFixed(1);
-    numEl.style.color = score >= 8 ? '#c8ff00' : score >= 5 ? '#ffd60a' : '#ff5555';
+  function showFeedback(guess, target, score, animate = true) {
+    byId('fbGuess').style.background = guess;
+    byId('fbTarget').style.background = target;
 
-    document.getElementById('feedbackLayer').classList.add('show');
+    const number = byId('fbScoreNum');
+    number.textContent = score.toFixed(2);
+    number.className = `fb-score-num ${scoreClass(score)}`;
 
-    // Prevent mouseup click-through onto the Next button
-    const nextBtn = document.getElementById('btnNext');
-    nextBtn.focus({ preventScroll: true });
-    document.getElementById('pickerPanel').inert = true;
-    nextBtn.style.pointerEvents = 'none';
-    setTimeout(() => { nextBtn.style.pointerEvents = ''; }, 400);
+    const overlay = byId('feedbackLayer');
+    overlay.inert = false;
+    overlay.classList.add('show');
+    byId('pickerPanel').inert = true;
+    const next = byId('btnNext');
+    next.textContent = round === 4 ? 'See final score →' : 'Next shade →';
+    if (animate) keepInView(next);
   }
 
   function hideFeedback() {
-    document.getElementById('feedbackLayer').classList.remove('show');
-    document.getElementById('pickerPanel').inert = false;
+    const overlay = byId('feedbackLayer');
+    overlay.inert = true;
+    overlay.classList.remove('show');
+    byId('pickerPanel').inert = false;
   }
 
   function nextRound() {
-    hideFeedback();
+    if (stage !== 'feedback') return;
+    tone(440, .08);
+    if (round === 4) {
+      endGame();
+      return;
+    }
+    stage = 'mix';
     round++;
-    if (round >= 5) endGame();
-    else setupRound();
+    hideFeedback();
+    setupRound(true);
+    keepInView(sliders[0]);
+    saveRun();
   }
 
-  function endGame() {
+  function endGame(restoring = false) {
+    stage = 'result';
+    hideFeedback();
     const avg = roundData.reduce((s, r) => s + r.score, 0) / roundData.length;
     document.getElementById('finalScore').textContent = avg.toFixed(2);
 
     const em = avg >= 9 ? '🏆' : avg >= 7 ? '🎉' : avg >= 5 ? '🎨' : avg >= 3 ? '👀' : '😵';
     document.getElementById('resultEmoji').textContent = em;
 
-    const sub = avg >= 9 ? "Legendary eye. Seriously." :
-                avg >= 7 ? "Impressive color instincts." :
-                avg >= 5 ? "Pretty decent, tbh." :
-                avg >= 3 ? "Your eyes need some training." :
-                           "Are you even trying?";
-    document.getElementById('resultSub').textContent = sub;
-
     const grid = document.getElementById('roundGrid');
     grid.innerHTML = roundData.map(r => `
       <div class="round-chip">
         <span class="chip-char">${r.char.name}</span>
-        <span class="chip-score" style="color:${r.score>=8?'#c8ff00':r.score>=5?'#ffd60a':'#ff7777'}">${scoreEmoji(r.score)} ${r.score.toFixed(1)}</span>
+        <span class="chip-score ${scoreClass(r.score)}">${scoreEmoji(r.score)} ${r.score.toFixed(2)}</span>
         <div class="chip-colors">
           <span class="mini-swatch" style="background:${r.guess}"></span>
           <span class="mini-vs">vs</span>
@@ -1565,7 +1260,7 @@
     // Show challenge result comparison if in challenge mode
     const crEl = document.getElementById('challengeResult');
     if (isChallengeMode && challengeTargetScore !== null) {
-      const diff = avg - challengeTargetScore;
+      const diff = Number(avg.toFixed(2)) - challengeTargetScore;
       if (diff > 0) {
         crEl.className = 'challenge-result won';
         crEl.textContent = `🎉 You beat it! ${avg.toFixed(2)} vs their ${challengeTargetScore.toFixed(2)} — ${diff.toFixed(2)} pts ahead!`;
@@ -1574,63 +1269,106 @@
         crEl.textContent = `🤝 Exact tie! You both scored ${avg.toFixed(2)}. Incredible.`;
       } else {
         crEl.className = 'challenge-result lost';
-        crEl.textContent = `😤 So close! You: ${avg.toFixed(2)} · Their score: ${challengeTargetScore.toFixed(2)} — just ${Math.abs(diff).toFixed(2)} pts away!`;
+        crEl.textContent = `Your score: ${avg.toFixed(2)} · Their score: ${challengeTargetScore.toFixed(2)}`;
       }
       crEl.style.display = 'block';
     } else {
       crEl.style.display = 'none';
     }
 
-    saveScore(avg);
-    trackAnalytics('game_complete', {
-      game_mode: isDailyMode ? 'daily' : isChallengeMode ? 'challenge' : 'classic'
-    });
-    showScreen('screenResult');
-    document.getElementById('btnAgain').focus({ preventScroll: true });
-  }
+    byId('btnAgain').textContent = isDailyMode ? 'Replay daily set' : isChallengeMode ? 'Replay challenge' : 'Play again';
+    byId('roundDetails').open = false;
+    byId('shareDetails').open = false;
+    clearShareFeedback();
 
-  // =============================================
-  // PERSISTENCE
-  // =============================================
-  function loadScores() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-    const d = JSON.parse(saved || legacy || '{}');
-    if (!saved && legacy) localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
-    return d;
-  }
-
-  function saveScore(score) {
-    const today = new Date().toDateString();
-    const d = loadScores();
-    if (!d.alltime || score > d.alltime) d.alltime = score;
-    if (!d.todayDate || d.todayDate !== today || score > d.today) {
-      d.today = score; d.todayDate = today;
+    if (!restoring) {
+      const stored = toonScores.save(avg);
+      if (!stored) showShareFeedback('Scores could not be saved in this browser.');
+      trackAnalytics('game_complete', { game_mode: gameMode() });
+      saveRun();
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
-    localStorage.removeItem(LEGACY_STORAGE_KEY);
-    refreshScores();
+    showScreen('screenResult', !restoring);
+    if (!restoring) keepInView(byId('resultHeading'));
   }
 
   function refreshScores() {
-    const today = new Date().toDateString();
-    const d = loadScores();
-    if (d.today && d.todayDate === today)
-      document.getElementById('todayScore').textContent = d.today.toFixed(2);
-    if (d.alltime)
-      document.getElementById('alltimeScore').textContent = d.alltime.toFixed(2);
+    const scores = toonScores.load();
+    const today = scores.todayDate === new Date().toDateString() ? scores.today : null;
+    byId('introScores').hidden = scores.alltime == null || stage === 'paused';
+    byId('todayLine').hidden = today == null;
+    byId('todayScore').textContent = today?.toFixed(2) ?? '';
+    byId('alltimeScore').textContent = scores.alltime?.toFixed(2) ?? '';
+  }
+
+  // Keep one run on its browser history entry, including Back and reload.
+  function saveRun() {
+    clearTimeout(mixSaveTimer);
+    try {
+      history.replaceState({
+        ...history.state,
+        toonRun: {
+          stage, round, runMode,
+          shades: gameChars.map(shade => PALETTE.indexOf(shade)),
+          guesses: roundData.map(entry => entry.guess),
+          mix: readMix()
+        }
+      }, '');
+    } catch {
+      // The current game stays playable if the browser limits history writes.
+    }
+  }
+
+  function restoreRun(saved) {
+    if (!saved || !['mix', 'feedback', 'paused', 'result'].includes(saved.stage)) return false;
+    const { shades, guesses, mix } = saved;
+    const position = saved.round;
+    if (!Array.isArray(shades) || shades.length !== 5 || shades.some(index => !Number.isInteger(index) || !PALETTE[index])) return false;
+    if (!Number.isInteger(position) || position < 0 || position > 4) return false;
+    if (saved.stage === 'result' && position !== 4) return false;
+    if (!Array.isArray(guesses) || guesses.some(guess => !/^#[a-f0-9]{6}$/i.test(guess))) return false;
+    const hasFeedback = guesses.length === position + 1;
+    if (!hasFeedback && guesses.length !== position) return false;
+    if (saved.stage === 'mix' && hasFeedback) return false;
+    if ((saved.stage === 'feedback' || saved.stage === 'result') && !hasFeedback) return false;
+    const mode = saved.runMode;
+    if (mode != null && mode.mode !== 'daily' && (!Number.isFinite(mode.score) || mode.score < 0 || mode.score > 10)) return false;
+    if (!Array.isArray(mix) || mix.length !== 3 || mix.some(value => !Number.isFinite(value))) return false;
+
+    stage = saved.stage;
+    round = position;
+    runMode = mode?.mode === 'daily' ? { mode: 'daily', seed: Number.isInteger(mode.seed) ? mode.seed : dailySeed() } : mode ? { score: mode.score, indices: shades } : null;
+    isDailyMode = runMode?.mode === 'daily';
+    isChallengeMode = Boolean(runMode && !isDailyMode);
+    challengeTargetScore = isChallengeMode ? runMode.score : null;
+    gameChars = shades.map(index => PALETTE[index]);
+    roundData = guesses.map((guess, index) => ({
+      guess, char: gameChars[index], score: colorScore(guess, gameChars[index].color)
+    }));
+    setMix(mix);
+    if (stage === 'result') {
+      endGame(true);
+    } else {
+      showScreen('screenGame', false);
+      setupRound(false);
+      if (hasFeedback) {
+        const last = roundData[round];
+        showFeedback(last.guess, last.char.color, last.score, false);
+      }
+      if (stage === 'paused') renderPause(false);
+    }
+    return true;
   }
 
   // =============================================
   // AUDIO
   // =============================================
   let actx = null;
-  function tone(freq = 440, dur = 0.22, volume = 0.72) {
+  function tone(freq = 440, dur = 0.22, volume = 0.24) {
     if (!soundOn) return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       // Some browsers start AudioContext in suspended state; resume on user gesture
-      if (actx.state === 'suspended') actx.resume();
+      if (actx.state === 'suspended') actx.resume().catch(() => {});
       const o = actx.createOscillator(), g = actx.createGain();
       o.connect(g); g.connect(actx.destination);
       o.frequency.value = freq;
@@ -1645,23 +1383,49 @@
   // =============================================
   // SHARE
   // =============================================
-  function shareResults() {
-    trackAnalytics('share_click', { share_channel: navigator.share ? 'native' : 'copy' });
-    const avg = roundData.reduce((s, r) => s + r.score, 0) / roundData.length;
-    const bars = roundData.map(r => {
-      const n = Math.round(r.score);
-      return `${r.char.name.split(' ').slice(1).join(' ')}: ${'█'.repeat(n)}${'░'.repeat(10-n)} ${r.score.toFixed(1)}`;
-    }).join('\n');
-    const text = `🎨 ToonTones · ${new Date().toLocaleDateString()}\nColor Accuracy: ${avg.toFixed(2)}/10\n\n${bars}\n\ntoontones.net`;
-    navigator.share ? navigator.share({ title: 'ToonTones', text }).catch(() => copy(text)) : copy(text);
+  function clearShareFeedback() {
+    byId('shareStatus').textContent = '';
+    byId('shareFallback').hidden = true;
+    byId('shareFallback').value = '';
   }
 
-  function copy(t) {
-    navigator.clipboard.writeText(t).then(() => {
-      const b = document.getElementById('btnShare');
-      b.textContent = '✅ Copied!';
-      setTimeout(() => b.textContent = 'Share Results ↗', 2000);
-    });
+  function showShareFeedback(message) {
+    const status = byId('shareStatus');
+    status.textContent = message;
+    reveal(status);
+  }
+
+  async function copyText(value, copiedMessage, request) {
+    try {
+      await navigator.clipboard.writeText(value);
+      if (request === shareRequest) showShareFeedback(copiedMessage);
+    } catch {
+      if (request !== shareRequest) return;
+      const field = byId('shareFallback');
+      field.value = value;
+      field.hidden = false;
+      showShareFeedback('Copy unavailable. Select and copy the text below.');
+      field.focus();
+      field.select();
+    }
+  }
+
+  async function shareResults() {
+    const request = ++shareRequest;
+    clearShareFeedback();
+    const avg = roundData.reduce((sum, entry) => sum + entry.score, 0) / roundData.length;
+    const text = `I scored ${avg.toFixed(2)}/10 on ToonTones. Can you match the same five shades?
+${generateChallengeLink()}`;
+    trackAnalytics('share_click', { share_channel: navigator.share ? 'native' : 'copy' });
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'ToonTones', text });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError' || request !== shareRequest) return;
+      }
+    }
+    await copyText(text, 'Score copied.', request);
   }
 
   // =============================================
@@ -1677,33 +1441,21 @@
     trackAnalytics('share_click', { share_channel: 'x' });
     const { avg, challengeLink } = getPlatformShareData();
     const text = `🎨 I scored ${avg.toFixed(2)}/10 on ToonTones — can you beat me?\n${challengeLink}\n#ToonTones #colorchallenge`;
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
 
   function shareOnThreads() {
     trackAnalytics('share_click', { share_channel: 'threads' });
     const { avg, challengeLink } = getPlatformShareData();
     const text = `🎨 I scored ${avg.toFixed(2)}/10 on ToonTones — a color accuracy game. Can you beat me?\n${challengeLink}`;
-    window.open(`https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
 
   function shareOnWhatsApp() {
     trackAnalytics('share_click', { share_channel: 'whatsapp' });
     const { avg, challengeLink } = getPlatformShareData();
     const text = `Hey! I scored ${avg.toFixed(2)}/10 on this color guessing game 🎨 Think you can beat me?\n👉 ${challengeLink}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-  }
-
-  function copyChallengeLink() {
-    trackAnalytics('share_click', { share_channel: 'copy_link' });
-    const { challengeLink } = getPlatformShareData();
-    navigator.clipboard.writeText(challengeLink).then(() => {
-      const b = document.getElementById('btnCopyLink');
-      b.textContent = '✅ Copied!';
-      setTimeout(() => {
-        b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Link`;
-      }, 2000);
-    });
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
 
   // =============================================
@@ -1717,24 +1469,20 @@
   }
 
   function copyChallenge() {
+    const request = ++shareRequest;
+    clearShareFeedback();
     trackAnalytics('share_click', { share_channel: 'challenge_link' });
-    const link = generateChallengeLink();
-    navigator.clipboard.writeText(link).then(() => {
-      const b = document.getElementById('btnChallenge');
-      b.textContent = '✅ Link copied!';
-      setTimeout(() => { b.textContent = 'Challenge 🎯'; }, 2500);
-    });
+    return copyText(generateChallengeLink(), 'Challenge link copied.', request);
   }
 
   function parseChallengeFromURL() {
     const params = new URLSearchParams(location.search);
     const c = params.get('c');
     const s = params.get('s');
-    if (!c || !s) return null;
+    if (!c || !/^[0-9]{5}$/.test(c) || !s || !/^\d+(?:\.\d+)?$/.test(s)) return null;
     const indices = c.split('').map(Number);
-    if (indices.length !== 5 || indices.some(i => i < 0 || i >= PALETTE.length || isNaN(i))) return null;
-    const score = parseFloat(s);
-    if (isNaN(score) || score < 0 || score > 10) return null;
+    const score = Number(s);
+    if (indices.some(index => !PALETTE[index]) || score < 0 || score > 10) return null;
     return { indices, score };
   }
 
@@ -1755,7 +1503,7 @@
     ctx.closePath();
   }
 
-  function savePoster() {
+  function savePoster(request) {
     if (!roundData.length) return;
 
     const avg = roundData.reduce((s, r) => s + r.score, 0) / roundData.length;
@@ -1836,7 +1584,7 @@
       ctx.fillStyle = r.score >= 8 ? '#c8ff00' : r.score >= 5 ? '#ffd60a' : '#ff7777';
       ctx.font = '900 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       ctx.textAlign = 'right';
-      ctx.fillText(r.score.toFixed(1), rowX + rowW - 26, y + 52);
+      ctx.fillText(r.score.toFixed(2), rowX + rowW - 26, y + 52);
     });
 
     ctx.textAlign = 'center';
@@ -1848,7 +1596,11 @@
     ctx.fillText('toontones.net', size / 2, 1030);
 
     canvas.toBlob(blob => {
-      if (!blob) return;
+      if (request !== shareRequest) return;
+      if (!blob) {
+        showShareFeedback('The poster could not be created. Try again.');
+        return;
+      }
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const stamp = new Date().toISOString().slice(0, 10);
@@ -1857,98 +1609,134 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showShareFeedback('Poster download started.');
     }, 'image/png');
-  }
-
-  // =============================================
-  // TICKER
-  // =============================================
-  function buildTicker() {
-    const all = [...TICKER_MSGS, ...TICKER_MSGS];
-    document.getElementById('tickerInner').innerHTML = all.map(t => `<span>${t}</span>`).join('');
   }
 
   // =============================================
   // EVENTS
   // =============================================
-  document.getElementById('btnStart').onclick  = () => { tone(523, 0.12); startGame(); };
-  document.getElementById('logoBtn').onclick   = () => showScreen('screenIntro');
-  document.getElementById('siteBadge').onclick = () => showScreen('screenIntro');
-  document.getElementById('btnConfirm').onclick = () => submitGuess();
-  document.getElementById('btnNext').onclick   = () => { tone(440, 0.08); nextRound(); };
-  document.getElementById('btnAgain').onclick  = () => { tone(523, 0.12); startGame(); };
-  document.getElementById('btnShare').onclick  = shareResults;
-  document.getElementById('btnChallenge').onclick = copyChallenge;
-  document.getElementById('btnPoster').onclick = () => {
-    trackAnalytics('share_click', { share_channel: 'poster_download' });
-    savePoster();
-  };
-  document.getElementById('btnShareX').onclick = shareOnX;
-  document.getElementById('btnShareThreads').onclick = shareOnThreads;
-  document.getElementById('btnShareWhatsApp').onclick = shareOnWhatsApp;
-  document.getElementById('btnCopyLink').onclick = copyChallengeLink;
-  document.getElementById('btnHelp').onclick   = () => document.getElementById('helpModal').classList.add('open');
-  document.getElementById('btnModalClose').onclick = () => document.getElementById('helpModal').classList.remove('open');
-  document.getElementById('helpModal').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); };
-  document.getElementById('privacyModal').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); };
-  document.querySelectorAll('a[href="/tone-legends/"], a[href="https://toontones.net/tone-legends/"]').forEach(link => {
-    link.addEventListener('click', () => trackAnalytics('leaderboard_view'));
-  });
+  const params = new URLSearchParams(location.search);
+  const challenge = parseChallengeFromURL();
+  const entryMode = challenge || (params.get('mode') === 'daily' ? { mode: 'daily' } : null);
 
-  document.getElementById('soundBtn').onclick = () => {
-    soundOn = !soundOn;
-    document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
-    if (soundOn) { tone(760, 0.16); setTimeout(() => tone(980, 0.18), 90); }
-  };
-
-  document.getElementById('trophyBtn').onclick = () => {
-    const d = loadScores();
-    alert(d.alltime
-      ? `★ Your Color Records\n\nAll-time best: ${d.alltime.toFixed(2)}/10\nToday's best: ${d.today?.toFixed(2) || '—'}/10`
-      : '★ No scores yet — play a round first!');
-  };
-
-  // =============================================
-  // INIT
-  // =============================================
-  buildTicker();
-  refreshScores();
-  refreshPicker();
-
-  function configureIntroMode(name, detail, message, playLabel, mode) {
-    document.getElementById('introModeName').textContent = name;
-    document.getElementById('introModeDetail').textContent = detail;
-    const note = document.getElementById('introModeNote');
-    note.textContent = message;
-    note.hidden = false;
-
-    const play = () => { tone(523, 0.12); startGame(mode); };
-    for (const id of ['btnStart', 'btnNavPlay']) {
-      const button = document.getElementById(id);
-      button.setAttribute('aria-label', playLabel);
-      button.onclick = play;
-    }
+  function play(mode) {
+    tone(523, .12);
+    startGame(mode);
   }
 
-  // Shared and daily links keep their mode selection until the visitor starts.
-  const challenge = parseChallengeFromURL();
-  const params = new URLSearchParams(location.search);
-  if (challenge) {
-    const score = challenge.score.toFixed(2);
-    configureIntroMode('Challenge', '5 shades', `Beat ${score} to win this shared challenge.`,
-      `Play challenge to beat ${score}`, challenge);
-  } else if (params.get('mode') === 'daily') {
-    configureIntroMode('Daily', '5 shades', "Play today's five shared shades.",
-      "Play today's five shades", { mode: 'daily' });
-  } else if (params.get('play') === 'classic') {
-    startGame();
+  function resume() {
+    stage = roundData.length > round ? 'feedback' : 'mix';
+    showScreen('screenGame');
+    keepInView(byId(stage === 'feedback' ? 'btnNext' : 'gamePrompt'));
+    saveRun();
+  }
+
+  byId('btnStart').onclick = () => {
+    if (stage === 'paused') resume();
+    else play(entryMode);
+  };
+  function renderPause(animate) {
+    byId('btnStart').textContent = 'Resume game';
+    byId('introModeNote').textContent = `Game paused at shade ${round + 1} of 5.`;
+    byId('introModeNote').hidden = false;
+    byId('dailyEntry').hidden = true;
+    byId('introInstructions').hidden = true;
+    refreshScores();
+    showScreen('screenIntro', animate);
+    if (animate) keepInView(byId('btnStart'));
+  }
+
+  byId('btnPause').onclick = () => {
+    stage = 'paused';
+    renderPause(true);
+    saveRun();
+  };
+  byId('btnConfirm').onclick = submitGuess;
+  byId('btnNext').onclick = nextRound;
+  byId('btnAgain').onclick = () => play(runMode);
+  byId('btnShare').onclick = shareResults;
+  byId('btnChallenge').onclick = copyChallenge;
+  byId('btnPoster').onclick = () => {
+    const request = ++shareRequest;
+    clearShareFeedback();
+    showShareFeedback('Preparing poster…');
+    trackAnalytics('share_click', { share_channel: 'poster_download' });
+    try {
+      savePoster(request);
+    } catch {
+      showShareFeedback('The poster could not be created. Try again.');
+    }
+  };
+  byId('btnShareX').onclick = shareOnX;
+  byId('btnShareThreads').onclick = shareOnThreads;
+  byId('btnShareWhatsApp').onclick = shareOnWhatsApp;
+  byId('navHelp').onclick = () => byId('helpModal').showModal();
+  byId('privacyButton').onclick = () => byId('privacyModal').showModal();
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+  document.querySelectorAll('a[href="/tone-legends/"]').forEach(link => {
+    link.addEventListener('click', () => trackAnalytics('leaderboard_view'));
+  });
+  for (const slider of sliders) {
+    slider.addEventListener('input', updateMix);
+    slider.addEventListener('change', () => {
+      clearTimeout(mixSaveTimer);
+      mixSaveTimer = setTimeout(saveRun, 180);
+    });
+  }
+  window.addEventListener('pagehide', () => {
+    if (stage !== 'intro') saveRun();
+  });
+  motionPreference.addEventListener('change', event => {
+    if (!event.matches) return;
+    byId('previousTarget').hidden = true;
+    document.getAnimations().forEach(animation => animation.cancel());
+  });
+
+  function renderSound() {
+    const button = byId('soundBtn');
+    button.textContent = soundOn ? '🔊' : '🔇';
+    button.title = soundOn ? 'Sound on' : 'Sound off';
+    button.setAttribute('aria-pressed', soundOn);
+  }
+
+  try { soundOn = localStorage.getItem('toontones-sound') === 'on'; } catch {}
+  renderSound();
+  byId('soundBtn').onclick = () => {
+    soundOn = !soundOn;
+    renderSound();
+    try { localStorage.setItem('toontones-sound', soundOn ? 'on' : 'off'); } catch {}
+    if (soundOn) tone(760, .12);
+  };
+
+  refreshScores();
+  if (!restoreRun(history.state?.toonRun)) {
+    if (challenge) {
+      const note = byId('introModeNote');
+      note.textContent = `Match the same five shades. Score to beat: ${challenge.score.toFixed(2)}/10.`;
+      note.hidden = false;
+      byId('introInstructions').hidden = true;
+      byId('btnStart').textContent = 'Play challenge';
+      byId('dailyEntry').textContent = 'Play Classic instead';
+      byId('dailyEntry').href = '/?play=classic';
+    } else if (entryMode || params.get('play') === 'classic') {
+      startGame(entryMode, false);
+    } else if (params.has('c') || params.has('s')) {
+      const note = byId('introModeNote');
+      note.textContent = 'This challenge link is incomplete. You can still play Classic.';
+      note.hidden = false;
+    }
   }
 </script>
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

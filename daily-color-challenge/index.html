@@ -47,7 +47,7 @@
         "name": "How do I share my daily challenge score?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "After completing five rounds, the results screen shows buttons for X (Twitter), Threads, WhatsApp, and a copy link option. You can also download a poster card showing your round-by-round scores."
+          "text": "After five shades, choose Copy challenge link. Open More ways to share for a score message, poster download, or social sharing."
         }
       }
     ]
@@ -103,6 +103,7 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
@@ -111,7 +112,7 @@
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/?mode=daily" title="Play today's ToonTones daily color challenge">▶ Play Today's Challenge</a>
+  <a class="btn-play" href="/?mode=daily" title="Play today's ToonTones daily color challenge">Play Daily Challenge</a>
 </nav>
 
 <div class="page-wrap">
@@ -122,7 +123,7 @@
     <span class="kicker">Daily Challenge</span>
     <h1>Toon Tone Daily Color Challenge: Five Shades, One Score</h1>
     <p class="hero-sub">Play five shades shared by everyone during the same UTC day. The set resets at 00:00 UTC. Compare your first run with a friend, then come back tomorrow for the next set. No account required.</p>
-    <a class="btn-primary" href="/?mode=daily" title="Play today's ToonTones daily color challenge">▶ Play Today's Five Shades</a>
+    <a class="btn-primary" href="/?mode=daily" title="Play today's ToonTones daily color challenge">Play Daily Challenge</a>
   </section>
 
   <section>
@@ -143,7 +144,7 @@
       <div class="highlight">
         <div class="icon">⚡</div>
         <h3>Five-round run</h3>
-        <p>Finish five shades, then reopen Today's Challenge to replay the same daily set.</p>
+        <p>Finish five shades, then reopen Daily Challenge to replay the same daily set.</p>
       </div>
       <div class="highlight">
         <div class="icon">📈</div>
@@ -165,7 +166,7 @@
         <div class="icon">🎮</div>
         <div>
           <h3>Finish your five rounds</h3>
-          <p>Play all five shades and reach the results screen. Your per-round scores and final average are displayed here.</p>
+          <p>Play all five shades and reach the results screen. Your final average appears first. Open See all five shades for the breakdown.</p>
         </div>
       </div>
       <div class="share-step">
@@ -179,14 +180,14 @@
         <div class="icon">🖼️</div>
         <div>
           <h3>Download a poster card</h3>
-          <p>The Poster button generates a full-resolution image showing your five round scores, color swatches, and final average. Perfect for sharing as a story or image post.</p>
+          <p>Under More ways to share, Save poster generates a full-resolution image showing your five round scores, color swatches, and final average. Perfect for sharing as a story or image post.</p>
         </div>
       </div>
       <div class="share-step">
         <div class="icon">🎯</div>
         <div>
           <h3>Send a challenge link</h3>
-          <p>The Challenge button creates a unique URL. Anyone who opens it is taken straight into the same five-shade round you played. Their result is shown next to yours when they finish.</p>
+          <p>Copy challenge link creates a URL for the exact five shades you played. When a friend accepts the challenge, their final score is compared with yours.</p>
         </div>
       </div>
     </div>
@@ -212,11 +213,11 @@
     </details>
     <details>
       <summary>Can I replay the daily challenge?</summary>
-      <p>Yes. Reopen Today's Challenge to play the same set again before the next 00:00 UTC reset. Today's Best keeps the highest completed score across all game modes in this browser's local day, rather than preserving only your first daily attempt.</p>
+      <p>Yes. Reopen Daily Challenge to play the same set again before the next 00:00 UTC reset. Today's Best keeps the highest completed score across all game modes in this browser's local day, rather than preserving only your first daily attempt.</p>
     </details>
     <details>
       <summary>What happens to my score if I close the tab mid-game?</summary>
-      <p>If you close the tab before reaching the results screen, that run is not saved. Reopen Today's Challenge to start again; you receive the same set if it is still the same UTC day.</p>
+      <p>Reload the same tab or return with your browser’s Back button to pick up a game in progress. Opening a fresh Daily Challenge starts a new run with the set for the current UTC day.</p>
     </details>
     <details>
       <summary>How is the daily set different from a challenge link?</summary>
@@ -260,8 +261,8 @@
 
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

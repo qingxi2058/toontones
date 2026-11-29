@@ -111,6 +111,7 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
@@ -119,7 +120,7 @@
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/" title="Play ToonTones color memory game">▶ Play Now</a>
+  <a class="btn-play" href="/?play=classic" title="Play ToonTones color memory game">▶ Play Now</a>
 </nav>
 
 <div class="page-wrap">
@@ -130,7 +131,7 @@
     <span class="kicker">Toon Tone Style Game</span>
     <h1>The Toon Tone Alternative You Can Play Right Now</h1>
     <p class="hero-sub">ToonTones is a free browser color memory game built on the same idea as toon tone — guess five shades from memory using HSL sliders, score your accuracy from 0 to 10, and share the result. No app, no signup, no wait.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Play ToonTones Free</a>
+    <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">▶ Play ToonTones Free</a>
   </section>
 
   <section>
@@ -265,8 +266,8 @@
 
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

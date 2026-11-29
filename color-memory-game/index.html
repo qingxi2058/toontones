@@ -39,7 +39,7 @@
         "name": "Is ToonTones a color find game?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. ToonTones works as a color find game because players use HSL sliders to find the hidden target shade as closely as possible."
+          "text": "Yes. ToonTones works as a color find game because players use HSL sliders to match a visible target. The one-shade warm-up hides the target after three seconds."
         }
       },
       {
@@ -103,6 +103,7 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
@@ -111,7 +112,7 @@
     <div class="logo-mark">Tt</div>
     <span class="logo-name">ToonTones</span>
   </a>
-  <a class="btn-play" href="/" title="Play ToonTones color memory game">▶ Play Now</a>
+  <a class="btn-play" href="/?play=classic" title="Play ToonTones color memory game">▶ Play Now</a>
 </nav>
 
 <div class="page-wrap">
@@ -121,8 +122,8 @@
   <section>
     <span class="kicker">Color Memory Game</span>
     <h1>Toon Tone Color Memory Game: Test Your Color Recall</h1>
-    <p class="hero-sub">A color memory game shows you a shade, hides it, then asks you to recreate it from memory. ToonTones is a free browser-based version with five rounds, HSL sliders, and an accuracy score from 0 to 10. Harder than it sounds.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Test Your Color Memory</a>
+    <p class="hero-sub">Practice color memory with the one-shade ToonTones warm-up, or match five visible shades with HSL sliders in the full game. Both are free in your browser. Harder than it sounds.</p>
+    <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">▶ Test Your Color Memory</a>
   </section>
 
   <section>
@@ -176,7 +177,7 @@
   <section>
     <h2>Character Color Guessing, Not Just Generic Matching</h2>
     <p>Many players search for a <strong>guessing the character game</strong> because they want a challenge tied to characters and pop culture, not a plain color quiz. ToonTones keeps that feeling by asking you to remember memorable character-style shades, then rebuild them from memory with sliders.</p>
-    <p>It also works as a <strong>color find game</strong>: the target shade is hidden, and your job is to find the closest possible match. The difference is that ToonTones adds a memory step, so the game tests both color perception and recall instead of simple side-by-side matching.</p>
+    <p>It also works as a <strong>color find game</strong>: use the sliders to match the visible target. For recall practice, try the <a href="/toon-tone-game/#warmup">one-shade warm-up</a>, where the target disappears after three seconds.</p>
   </section>
 
   <section>
@@ -194,7 +195,7 @@
       </details>
       <details>
         <summary>Is ToonTones a color find game?</summary>
-        <p>Yes. You use HSL sliders to find the hidden target color as closely as possible. The extra challenge is that the target is hidden while you mix, so memory matters.</p>
+        <p>Yes. You use HSL sliders to match a visible target. The one-shade warm-up hides the target after three seconds.</p>
       </details>
       <details>
         <summary>Is ToonTones related to toon tone?</summary>
@@ -206,7 +207,7 @@
   <section class="cta-block">
     <h2>Play a Round Now — It Takes Two Minutes</h2>
     <p>The fastest way to understand a color memory game is to play one. Five shades, three sliders, one score. No account needed.</p>
-    <a class="btn-primary" href="/" title="Play ToonTones color memory game">▶ Start Playing Free</a>
+    <a class="btn-primary" href="/?play=classic" title="Play ToonTones color memory game">▶ Start Playing Free</a>
   </section>
 
   <section>
@@ -246,8 +247,8 @@
 
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Advertisement</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

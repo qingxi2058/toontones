@@ -113,6 +113,7 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
@@ -123,7 +124,7 @@
   </a>
   <div class="nav-right">
     <span class="lang-switch"><a href="/characters/spongebob-color/" hreflang="en">EN</a> · <a class="active" href="/es/characters/spongebob-color/" hreflang="es">ES</a></span>
-    <a class="btn-play" href="/" title="Juega al juego de colores">▶ Jugar al juego de colores</a>
+    <a class="btn-play" href="/?play=classic" title="Juega al juego de colores">▶ Jugar al juego de colores</a>
   </div>
 </nav>
 
@@ -143,7 +144,7 @@
         <div style="color:var(--muted);margin-top:4px;">También se ve: #FFF359 · #F9E24D</div>
       </div>
     </div>
-    <a class="btn-primary" href="/" title="Juega a ToonTones">▶ Intenta igualar el amarillo de Bob Esponja</a>
+    <a class="btn-primary" href="/?play=classic" title="Juega a ToonTones">Jugar al modo clásico</a>
   </section>
 
   <section>
@@ -171,7 +172,7 @@
 
   <section>
     <h2>¿Puedes recrear el amarillo de Bob Esponja de memoria?</h2>
-    <p>Saber el código hex es una cosa — reproducir el tono exacto de memoria es otra. Esa es la idea detrás de <a href="/" title="Juega a ToonTones">ToonTones</a>, un juego gratis de memoria de colores con tonos de la cultura pop como el amarillo de Bob Esponja. Estudias un color unos segundos, se oculta, y lo reconstruyes con deslizadores de tono, saturación y luz. Cada ronda se puntúa de 0 a 10 para que veas qué tan buena es tu memoria de colores.</p>
+    <p>En el modo clásico de <a href="/" title="Juega a ToonTones">ToonTones</a>, ajustas el tono, la saturación y la luminosidad para igualar cinco colores elegidos al azar. Cada color sigue a la vista mientras lo mezclas. El juego está en inglés.</p>
     <p>La mayoría está segura de "conocer" el amarillo de Bob Esponja hasta que la muestra desaparece y hay que ajustar los deslizadores a ciegas. Pruébalo y mira tu puntuación.</p>
   </section>
 
@@ -196,7 +197,7 @@
   <section class="cta-block">
     <h2>Pon a prueba tu memoria de colores</h2>
     <p>Ya sabes el hex — pero, ¿pueden tus ojos acertarlo de memoria? Juega gratis a ToonTones y descúbrelo en menos de un minuto.</p>
-    <a class="btn-primary" href="/" title="Juega a ToonTones">▶ Jugar gratis al juego de colores</a>
+    <a class="btn-primary" href="/?play=classic" title="Juega a ToonTones">Jugar al modo clásico</a>
   </section>
 
   <section>
@@ -219,8 +220,8 @@
 
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Publicidad</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Publicidad</span>
+    <div class="ad-slot">
       <script type="text/javascript">
         atOptions = {
           'key' : '8a43c2b7ac7a151b70466d59e1851fd1',

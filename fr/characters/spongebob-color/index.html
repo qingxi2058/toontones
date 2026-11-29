@@ -107,13 +107,14 @@
     footer a { color: var(--muted); margin: 0 8px; }
     footer a:hover { color: white; }
   </style>
+  <link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 <nav>
   <a class="logo" href="/" title="ToonTones"><div class="logo-mark">Tt</div><span class="logo-name">ToonTones</span></a>
   <div class="nav-right">
     <span class="lang-switch"><a href="/characters/spongebob-color/" hreflang="en">EN</a> · <a href="/es/characters/spongebob-color/" hreflang="es">ES</a> · <a class="active" href="/fr/characters/spongebob-color/" hreflang="fr">FR</a> · <a href="/ru/characters/spongebob-color/" hreflang="ru">RU</a> · <a href="/pt/characters/spongebob-color/" hreflang="pt">PT</a></span>
-    <a class="btn-play" href="/" title="Jouer au jeu de couleurs">▶ Jouer au jeu de couleurs</a>
+    <a class="btn-play" href="/?play=classic" title="Jouer au jeu de couleurs">▶ Jouer au jeu de couleurs</a>
   </div>
 </nav>
 <div class="page-wrap">
@@ -126,7 +127,7 @@
       <div class="chip"></div>
       <div class="codes"><div><b>#F9E03B</b></div><div style="color:var(--body);margin-top:6px;">RGB 249, 224, 59</div><div style="color:var(--muted);margin-top:4px;">On voit aussi: #FFF359 · #F9E24D</div></div>
     </div>
-    <a class="btn-primary" href="/" title="Jouer au jeu de couleurs">▶ Essayez d'égaler le jaune de Bob l'éponge</a>
+    <a class="btn-primary" href="/?play=classic" title="Jouer au jeu de couleurs">Jouer en mode classique</a>
   </section>
   <section>
     <h2>Code hex du jaune de Bob l'éponge</h2>
@@ -151,7 +152,7 @@
   </section>
   <section>
     <h2>Pouvez-vous recréer le jaune de Bob l'éponge de mémoire ?</h2>
-    <p>Connaître le code hex est une chose — reproduire la teinte exacte de mémoire en est une autre. C'est l'idée de <a href="/">ToonTones</a>, un jeu de mémoire des couleurs gratuit basé sur des teintes de la pop culture comme le jaune de Bob l'éponge. Vous étudiez une couleur quelques secondes, elle se cache, et vous la reconstruisez avec des curseurs de teinte, saturation et luminosité. Chaque manche est notée de 0 à 10.</p>
+    <p>En mode classique de <a href="/">ToonTones</a>, ajustez la teinte, la saturation et la luminosité pour reproduire cinq couleurs tirées au hasard. La couleur cible reste visible pendant le mélange. Le jeu est en anglais.</p>
   </section>
   <section>
     <h2>FAQ sur la couleur de Bob l'éponge</h2>
@@ -160,7 +161,7 @@
   <section class="cta-block">
     <h2>Testez votre mémoire des couleurs</h2>
     <p>Vous connaissez le hex — mais vos yeux peuvent-ils l'atteindre de mémoire ? Jouez gratuitement à ToonTones.</p>
-    <a class="btn-primary" href="/" title="Jouer au jeu de couleurs">▶ Jouer gratuitement</a>
+    <a class="btn-primary" href="/?play=classic" title="Jouer au jeu de couleurs">Jouer en mode classique</a>
   </section>
   <section>
     <h2>Explorer</h2>
@@ -179,8 +180,8 @@
 </footer>
   <!-- Adsterra Banner 320x50 -->
   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px 32px;">
-    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);">Publicité</span>
-    <div style="width:320px;height:50px;overflow:hidden;">
+    <span class="ad-label">Publicité</span>
+    <div class="ad-slot">
       <script type="text/javascript">atOptions = { 'key':'8a43c2b7ac7a151b70466d59e1851fd1','format':'iframe','height':50,'width':320,'params':{} };</script>
       <script type="text/javascript" src="https://www.highperformanceformat.com/8a43c2b7ac7a151b70466d59e1851fd1/invoke.js"></script>
     </div>
