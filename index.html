@@ -261,7 +261,6 @@
       box-shadow: 0 0 24px rgba(200,255,0,0.4);
     }
     .btn-play:hover {
-      transform: scale(1.08);
       box-shadow: 0 0 36px rgba(200,255,0,0.6);
     }
 
@@ -401,7 +400,6 @@
       letter-spacing: 0.3px;
     }
     .btn-lock:hover {
-      transform: translateY(-1px);
       box-shadow: 0 0 32px rgba(200,255,0,0.5);
     }
 
@@ -658,7 +656,7 @@
       font-size: 12px; color: rgba(255,255,255,0.3);
       border-top: 1px solid rgba(255,255,255,0.06);
     }
-    footer a { color: inherit; text-decoration: none; transition: color var(--t); }
+    footer a { color: inherit; text-decoration: none; }
     footer a:hover { color: rgba(255,255,255,0.7); }
     .f-sep { opacity: 0.3; }
     .f-brand { color: var(--lime); font-weight: 700; }
@@ -859,12 +857,13 @@
     <!-- RESULT SCREEN -->
     <div id="screenResult" class="screen glass-card">
       <div class="result-inner">
-        <div class="result-icon" id="resultEmoji" aria-hidden="true">🎨</div>
-        <h2 class="result-title" id="resultHeading" tabindex="-1">Round complete</h2>
-        <p class="result-sub" id="resultSub">Your average across five shades</p>
-
-        <div class="score-hero" id="finalScore">0.00</div>
-        <div class="score-max">/ 10 color accuracy score</div>
+        <div id="resultOverview">
+          <div class="result-icon" id="resultEmoji" aria-hidden="true">🎨</div>
+          <h2 class="result-title" id="resultHeading" tabindex="-1">Round complete</h2>
+          <p class="result-sub" id="resultSub">Your average across five shades</p>
+          <div class="score-hero" id="finalScore">0.00</div>
+          <div class="score-max">/ 10 color accuracy score</div>
+        </div>
 
 
 
@@ -1016,8 +1015,11 @@
   let mixSaveTimer;
   const byId = id => document.getElementById(id);
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-  const runningMotion = new WeakMap();
+  const runningMotion = new Map();
   let motionSettings = readMotionSettings();
+  let activeScreen = byId('screenIntro');
+  let screenMotionTarget = activeScreen;
+  let focusRequest = 0;
   let isChallengeMode = false, isDailyMode = false, challengeTargetScore = null;
 
   function trackAnalytics(eventName, parameters = {}) {
@@ -1063,12 +1065,30 @@
   // =============================================
   const sliders = ['hueStrip', 'satStrip', 'lightStrip'].map(byId);
   const readMix = () => sliders.map(slider => Number(slider.value));
+  const selectedSwatch = byId('selectedSwatch');
+  let paintedMix = [];
+  let mixFrame = 0;
 
   function updateMix() {
     const [h, s, l] = readMix();
-    byId('selectedSwatch').style.background = hslToHex(h, s, l);
-    sliders[1].style.setProperty('--track', `linear-gradient(to right, hsl(${h},0%,${l}%), hsl(${h},100%,${l}%))`);
-    sliders[2].style.setProperty('--track', `linear-gradient(to right, hsl(${h},${s}%,0%), hsl(${h},${s}%,50%) 50%, hsl(${h},${s}%,100%))`);
+    const [oldHue, oldSaturation, oldLightness] = paintedMix;
+    if (h === oldHue && s === oldSaturation && l === oldLightness) return;
+    selectedSwatch.style.background = hslToHex(h, s, l);
+    if (h !== oldHue || l !== oldLightness) {
+      sliders[1].style.setProperty('--track', `linear-gradient(to right, hsl(${h},0%,${l}%), hsl(${h},100%,${l}%))`);
+    }
+    if (h !== oldHue || s !== oldSaturation) {
+      sliders[2].style.setProperty('--track', `linear-gradient(to right, hsl(${h},${s}%,0%), hsl(${h},${s}%,50%) 50%, hsl(${h},${s}%,100%))`);
+    }
+    paintedMix = [h, s, l];
+  }
+
+  function scheduleMixUpdate() {
+    if (mixFrame) return;
+    mixFrame = requestAnimationFrame(() => {
+      mixFrame = 0;
+      updateMix();
+    });
   }
 
   function setMix(values) {
@@ -1079,55 +1099,71 @@
   function readMotionSettings() {
     const style = getComputedStyle(document.documentElement);
     return {
-      fast: parseFloat(style.getPropertyValue('--motion-fast')) || 145,
-      reveal: parseFloat(style.getPropertyValue('--motion-reveal')) || 210,
-      easing: style.getPropertyValue('--motion-ease').trim() || 'ease-out'
+      fast: parseFloat(style.getPropertyValue('--motion-fast')),
+      reveal: parseFloat(style.getPropertyValue('--motion-reveal')),
+      easing: style.getPropertyValue('--motion-ease').trim()
     };
   }
 
-  function motion(element, frames, speed = 'fast') {
+  function cancelMotion(element) {
     runningMotion.get(element)?.cancel();
-    if (motionPreference.matches) return null;
+    runningMotion.delete(element);
+  }
+
+  function motion(element, frames, speed = 'fast', finish) {
+    cancelMotion(element);
+    if (motionPreference.matches || !motionSettings[speed] || !motionSettings.easing || !element.animate) return;
     const animation = element.animate(frames, {
       duration: motionSettings[speed],
       easing: motionSettings.easing
     });
     runningMotion.set(element, animation);
+    animation.onfinish = () => {
+      if (runningMotion.get(element) !== animation) return;
+      runningMotion.delete(element);
+      finish?.();
+    };
     return animation;
   }
 
-  function reveal(element, speed) {
-    return motion(element, [{ opacity: .45, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], speed);
-  }
-
   function showScreen(id, animate = true) {
-    for (const screen of document.querySelectorAll('main .screen')) {
-      screen.classList.toggle('active', screen.id === id);
-    }
+    const screen = byId(id);
+    if (screen === activeScreen) return;
+    cancelMotion(screenMotionTarget);
+    activeScreen.classList.remove('active');
+    activeScreen = screen;
+    screenMotionTarget = id === 'screenResult' ? byId('resultOverview') : screen;
+    screen.classList.add('active');
     byId('btnPause').hidden = id !== 'screenGame';
     document.body.classList.toggle('playing', id === 'screenGame');
-    if (animate) reveal(byId(id), 'reveal');
+    if (animate) {
+      motion(screenMotionTarget, [
+        { opacity: .75, transform: 'translateY(var(--motion-offset))' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], 'reveal');
+    }
   }
 
-  function keepInView(element) {
-    element.focus({ preventScroll: true });
-    element.scrollIntoView({ block: 'nearest' });
-  }
-
-  function focusResultAfterPaint(previousFocus) {
-    // Let the browser lay out the new screen before reading its bounds.
+  function keepInView(element, onlyIfOutside = false) {
+    const request = ++focusRequest;
+    const expectedStage = stage;
+    const previousFocus = document.activeElement;
+    // Let the updated state paint before focusing or checking its position.
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (stage !== 'result' || document.querySelector('dialog[open]')) return;
+      if (request !== focusRequest || stage !== expectedStage || document.querySelector('dialog[open]')) return;
       const active = document.activeElement;
       if (active !== document.body && active !== previousFocus) return;
-      const heading = byId('resultHeading');
-      const bounds = heading.getBoundingClientRect();
+      element.focus({ preventScroll: true });
+      if (!onlyIfOutside) {
+        element.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      const bounds = element.getBoundingClientRect();
       const viewport = window.visualViewport;
       const top = viewport?.offsetTop ?? 0;
       const bottom = top + (viewport?.height ?? innerHeight);
-      heading.focus({ preventScroll: true });
       if (bounds.top < top || bounds.bottom > bottom) {
-        heading.scrollIntoView({ block: 'nearest' });
+        element.scrollIntoView({ block: 'nearest' });
       }
     }));
   }
@@ -1197,12 +1233,15 @@
     const previous = byId('previousTarget');
     const oldColor = target.style.backgroundColor;
     target.style.backgroundColor = shade.color;
+    const interrupted = runningMotion.has(previous);
+    cancelMotion(previous);
     previous.hidden = true;
-    if (animate && !motionPreference.matches && oldColor !== target.style.backgroundColor) {
+    if (animate && !interrupted && oldColor && oldColor !== target.style.backgroundColor) {
       previous.style.backgroundColor = oldColor;
-      previous.hidden = false;
-      const fade = motion(previous, [{ opacity: 1 }, { opacity: 0 }]);
-      if (fade) fade.onfinish = () => { previous.hidden = true; };
+      const fade = motion(previous, [{ opacity: 1 }, { opacity: 0 }], 'fast', () => {
+        previous.hidden = true;
+      });
+      previous.hidden = !fade;
     }
 
     byId('charPill').textContent = shade.name;
@@ -1320,9 +1359,8 @@
       trackAnalytics('game_complete', { game_mode: gameMode() });
       saveRun();
     }
-    const previousFocus = document.activeElement;
     showScreen('screenResult', !restoring);
-    if (!restoring) focusResultAfterPaint(previousFocus);
+    if (!restoring) keepInView(byId('resultHeading'), true);
   }
 
   function refreshScores() {
@@ -1418,18 +1456,25 @@
   // SHARE
   // =============================================
   function clearShareFeedback() {
-    byId('shareStatus').textContent = '';
+    const status = byId('shareStatus');
+    cancelMotion(status);
+    status.textContent = '';
     byId('shareFallback').hidden = true;
     byId('shareFallback').value = '';
   }
 
   function showShareFeedback(message) {
     const status = byId('shareStatus');
+    if (status.textContent === message) return;
     status.textContent = message;
-    reveal(status);
+    if (!runningMotion.has(status)) motion(status, [{ opacity: .75 }, { opacity: 1 }]);
   }
 
   async function copyText(value, copiedMessage, request) {
+    const previousFocus = document.activeElement;
+    const pending = setTimeout(() => {
+      if (request === shareRequest) showShareFeedback('Copying…');
+    }, 180);
     try {
       await navigator.clipboard.writeText(value);
       if (request === shareRequest) showShareFeedback(copiedMessage);
@@ -1439,8 +1484,12 @@
       field.value = value;
       field.hidden = false;
       showShareFeedback('Copy unavailable. Select and copy the text below.');
-      field.focus();
-      field.select();
+      if (document.activeElement === previousFocus) {
+        field.focus({ preventScroll: true });
+        field.select();
+      }
+    } finally {
+      clearTimeout(pending);
     }
   }
 
@@ -1717,7 +1766,7 @@ ${generateChallengeLink()}`;
     link.addEventListener('click', () => trackAnalytics('leaderboard_view'));
   });
   for (const slider of sliders) {
-    slider.addEventListener('input', updateMix);
+    slider.addEventListener('input', scheduleMixUpdate);
     slider.addEventListener('change', () => {
       clearTimeout(mixSaveTimer);
       mixSaveTimer = setTimeout(saveRun, 180);
@@ -1730,7 +1779,7 @@ ${generateChallengeLink()}`;
     motionSettings = readMotionSettings();
     if (!event.matches) return;
     byId('previousTarget').hidden = true;
-    document.getAnimations().forEach(animation => animation.cancel());
+    for (const element of runningMotion.keys()) cancelMotion(element);
   });
 
   function renderSound() {

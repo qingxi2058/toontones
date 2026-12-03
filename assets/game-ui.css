@@ -29,8 +29,7 @@
   box-shadow: none;
 }
 
-.intro-actions .btn-play:hover { transform: none; box-shadow: none; }
-.intro-actions .btn-play:active { transform: scale(.98); }
+.intro-actions .btn-play:hover { box-shadow: none; }
 .intro-actions .btn-pill { justify-content: center; text-decoration: none; }
 .scores-mini { margin-top: 22px; }
 .score-line { max-width: 220px; }
@@ -148,17 +147,14 @@
   gap: 9px;
   border-radius: inherit;
   padding: 12px;
-  visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--t), visibility var(--t) allow-discrete;
+  transition: opacity var(--motion-quick);
 }
 
 .feedback-layer.show {
-  visibility: visible;
   opacity: 1;
   pointer-events: auto;
-  transition: opacity var(--motion-reveal) var(--motion-ease);
 }
 
 .fb-score-num, .score-hero { font-variant-numeric: tabular-nums; }
@@ -181,10 +177,11 @@
 .share-platforms { justify-content: flex-start; padding: 0 4px 8px; }
 .share-platforms button { min-height: 44px; }
 .share-status {
-  min-height: 1.4em;
+  min-height: 2.8em;
   margin-top: 8px;
   color: var(--body);
   font-size: .85rem;
+  line-height: 1.4;
 }
 
 #shareFallback {
@@ -197,6 +194,7 @@
   border-radius: 8px;
   font: inherit;
   font-size: .8rem;
+  animation: site-fade var(--motion-quick);
 }
 
 .home-guide { color: var(--body) !important; }
@@ -215,17 +213,17 @@
   border-radius: 22px;
   background: light-dark(#f8f3ff, #1a1636);
   opacity: 0;
-  transform: translateY(5px);
-  transition: opacity var(--t), transform var(--t),
-    display var(--t) allow-discrete, overlay var(--t) allow-discrete;
+  transform: translateY(var(--motion-offset));
+  transition: opacity var(--motion-quick), transform var(--motion-quick),
+    display var(--motion-quick) allow-discrete, overlay var(--motion-quick) allow-discrete;
 }
 
 .modal-dialog[open] { opacity: 1; transform: translateY(0); }
 .modal-dialog:not([open]) { pointer-events: none; }
-.modal-dialog::backdrop { background: #120b24a6; opacity: 0; transition: opacity var(--t); }
+.modal-dialog::backdrop { background: #120b24a6; opacity: 0; transition: opacity var(--motion-quick); }
 .modal-dialog[open]::backdrop { opacity: 1; }
 @starting-style {
-  .modal-dialog[open] { opacity: 0; transform: translateY(5px); }
+  .modal-dialog[open] { opacity: 0; transform: translateY(var(--motion-offset)); }
   .modal-dialog[open]::backdrop { opacity: 0; }
 }
 .modal-dialog .modal { width: 100%; max-width: none; background: transparent; box-shadow: none; border: 0; padding: 22px; }

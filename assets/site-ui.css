@@ -1,10 +1,12 @@
 :root {
   color-scheme: light dark;
-  --motion-press: 95ms;
-  --motion-fast: 145ms;
-  --motion-reveal: 210ms;
+  --motion-press: 90ms;
+  --motion-fast: 135ms;
+  --motion-reveal: 190ms;
   --motion-ease: cubic-bezier(.22, .7, .28, 1);
-  --t: var(--motion-fast) var(--motion-ease);
+  --motion-offset: 4px;
+  --motion-pressed-transform: scale(.98);
+  --motion-quick: var(--motion-fast) var(--motion-ease);
   --ink: light-dark(#211a37, #fff);
   --focus: light-dark(#5e3ab4, #c8ff00);
   --score-high: light-dark(#426000, #c8ff00);
@@ -20,12 +22,11 @@
 }
 
 :where(button, summary, .button, a[class*="btn-"], .challenge-action) {
-  transition: transform var(--motion-press) var(--motion-ease),
-    opacity var(--t), background-color var(--t), color var(--t), border-color var(--t);
+  transition: transform var(--motion-press) var(--motion-ease);
 }
 
-:where(button:enabled, .button, a[class*="btn-"], .challenge-action):active {
-  transform: scale(.98);
+:where(button:enabled, summary, .button, a[class*="btn-"], .challenge-action):active {
+  transform: var(--motion-pressed-transform);
 }
 
 :where(button:disabled) { cursor: default; }
@@ -35,7 +36,7 @@ nav, .site-nav { gap: 10px; }
 html { scroll-padding-top: 76px; }
 
 :where(details[open] > :not(summary)) {
-  animation: site-reveal var(--motion-fast) var(--motion-ease);
+  animation: site-fade var(--motion-quick);
 }
 
 :where(details > summary) { cursor: pointer; }
@@ -51,8 +52,13 @@ html { scroll-padding-top: 76px; }
 }
 
 @keyframes site-reveal {
-  from { opacity: .45; transform: translateY(5px); }
+  from { opacity: .75; transform: translateY(var(--motion-offset)); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes site-fade {
+  from { opacity: .65; }
+  to { opacity: 1; }
 }
 
 @media (prefers-color-scheme: light) {
@@ -126,6 +132,7 @@ html { scroll-padding-top: 76px; }
     --motion-press: 0s;
     --motion-fast: 0s;
     --motion-reveal: 0s;
+    --motion-pressed-transform: none;
   }
 
   *, *::before, *::after {
@@ -134,9 +141,6 @@ html { scroll-padding-top: 76px; }
     scroll-behavior: auto !important;
   }
 
-  :where(button:enabled, .button, a[class*="btn-"], .challenge-action):active {
-    transform: none;
-  }
 }
 
 :is(button, .button, a[class*="btn-"], .challenge-action) { user-select: none; }

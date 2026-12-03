@@ -220,7 +220,11 @@
       <button class="tab" type="button" id="alltimeTab" aria-pressed="false" aria-controls="yourSummary">All time</button>
     </div>
 
-    <p class="your-row" id="yourSummary" aria-live="polite">Play one full round to create your first Tone Legends record.</p>
+    <p class="your-row" id="yourSummary" data-active-period="today">
+      <span data-period="today" aria-hidden="true">Play one full round to create your first Tone Legends record.</span>
+      <span data-period="alltime" aria-hidden="true"></span>
+      <span class="record-announcement" role="status">Play one full round to create your first Tone Legends record.</span>
+    </p>
 
     <details class="tier-reference">
       <summary>View score tiers</summary>
@@ -368,6 +372,9 @@
   const todayButton = document.getElementById('todayTab');
   const allTimeButton = document.getElementById('alltimeTab');
   const summary = document.getElementById('yourSummary');
+  const todayRecord = summary.querySelector('[data-period="today"]');
+  const allTimeRecord = summary.querySelector('[data-period="alltime"]');
+  const announcement = summary.querySelector('[role="status"]');
   let period = 'today';
 
   function tierFor(score) {
@@ -380,35 +387,27 @@
   }
 
   function renderBoard(nextPeriod = period) {
-    const changed = period !== nextPeriod;
     period = nextPeriod;
     const today = period === 'today';
     const scores = toonScores.load();
     const todayScore = scores.todayDate === new Date().toDateString() ? scores.today : null;
-    const score = today ? todayScore : scores.alltime;
+    const todayMessage = todayScore == null
+      ? 'No score saved for today. Finish a game to see it here.'
+      : `Today's best: ${todayScore.toFixed(2)}/10 · ${tierFor(todayScore)}`;
+    const allTimeMessage = scores.alltime == null
+      ? 'No score saved yet. Finish a game to see your best.'
+      : `All-time best: ${scores.alltime.toFixed(2)}/10 · ${tierFor(scores.alltime)}`;
 
     todayButton.setAttribute('aria-pressed', today);
     allTimeButton.setAttribute('aria-pressed', !today);
     todayButton.classList.toggle('active', today);
     allTimeButton.classList.toggle('active', !today);
 
-    if (score == null) {
-      summary.textContent = today
-        ? 'No score saved for today. Finish a game to see it here.'
-        : 'No score saved yet. Finish a game to see your best.';
-    } else {
-      summary.textContent = `${today ? "Today's best" : "All-time best"}: ${score.toFixed(2)}/10 · ${tierFor(score)}`;
-    }
-
-
-    if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      summary.getAnimations().forEach(animation => animation.cancel());
-      const root = getComputedStyle(document.documentElement);
-      summary.animate([{ opacity: .45 }, { opacity: 1 }], {
-        duration: parseFloat(root.getPropertyValue('--motion-fast')),
-        easing: root.getPropertyValue('--motion-ease').trim()
-      });
-    }
+    if (todayRecord.textContent !== todayMessage) todayRecord.textContent = todayMessage;
+    if (allTimeRecord.textContent !== allTimeMessage) allTimeRecord.textContent = allTimeMessage;
+    summary.dataset.activePeriod = period;
+    const message = today ? todayMessage : allTimeMessage;
+    if (announcement.textContent !== message) announcement.textContent = message;
   }
 
   todayButton.addEventListener('click', () => renderBoard('today'));
