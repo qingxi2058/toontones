@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="RUKxwT1ssyzp2GdM_lhb-XO9uN77WdMxrfAc7jApSaw" />
-  <title>ToonTones · Color Memory Game — Match the Shade</title>
-  <meta name="description" content="Play ToonTones, a free toon-tone style color memory game. Match five iconic shades with HSL sliders, score 0–10, and share your color accuracy online." />
-  <meta property="og:title" content="ToonTones · Color Memory Game — Match the Shade" />
-  <meta property="og:description" content="A toon-tone inspired color guessing game with five shades, three sliders, and a 0–10 color accuracy score." />
+  <title>ToonTones — Free Cartoon Color Guessing &amp; Memory Game</title>
+  <meta name="description" content="Play ToonTones free in your browser. Guess iconic cartoon colors from memory with HSL sliders, take the daily challenge, and score your accuracy out of 10." />
+  <meta property="og:title" content="ToonTones — Free Cartoon Color Guessing &amp; Memory Game" />
+  <meta property="og:description" content="Play ToonTones free in your browser. Guess iconic cartoon colors from memory with HSL sliders, take the daily challenge, and score your accuracy out of 10." />
   <meta property="og:url" content="https://toontones.net" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://toontones.net/og-image.png" />
@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toontones.net/og-image.png" />
   <meta name="twitter:image:alt" content="ToonTones color memory game" />
-  <meta name="twitter:title" content="ToonTones · Color Memory Game — Match the Shade" />
-  <meta name="twitter:description" content="A toon-tone inspired color guessing game. Five shades. Zero hints. Just your eyes." />
+  <meta name="twitter:title" content="ToonTones — Free Cartoon Color Guessing &amp; Memory Game" />
+  <meta name="twitter:description" content="Play ToonTones free in your browser. Guess iconic cartoon colors from memory with HSL sliders, take the daily challenge, and score your accuracy out of 10." />
   <link rel="canonical" href="https://toontones.net" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N4DFBHWEQE"></script>
@@ -752,7 +752,7 @@
 
 <!-- ===== NAV ===== -->
 <nav>
-  <a class="logo" href="/">
+  <a class="logo" id="homeLink" href="/" aria-label="ToonTones home">
     <span class="logo-mark" aria-hidden="true">Tt</span>
     <span class="logo-name">ToonTones</span>
   </a>
@@ -770,8 +770,8 @@
     <!-- INTRO SCREEN -->
     <div id="screenIntro" class="screen active glass-card">
       <div class="intro-inner">
-        <h1 class="intro-title">ToonTones<br><em>Color Memory Game</em></h1>
-        <p class="intro-desc" id="introInstructions">Match the target color with three sliders. Play five shades to see your score.</p>
+        <h1 class="intro-title">ToonTones<br><em>Cartoon Color Memory Game</em></h1>
+        <p class="intro-desc" id="introInstructions">Guess five iconic cartoon colors from memory using three sliders—play free right now and see your 0–10 accuracy score.</p>
         <p class="intro-mode-note" id="introModeNote" hidden></p>
         <div class="intro-actions">
           <button class="btn-play" id="btnStart" type="button">Play Classic</button>
@@ -901,6 +901,11 @@
           </div>
         </details>
         <a class="record-link" href="/tone-legends/">Your Tone Legends records</a>
+        <div class="result-support" id="resultSupport" hidden>
+          <!-- Add the verified US$3 support URL as href and set data-live-checkout="true" to enable. -->
+          <a class="record-link" id="supportLink" target="_blank" rel="noopener noreferrer">Support ToonTones · US$3</a>
+          <p>One-time, optional support. All game modes stay free.</p>
+        </div>
       </div>
     </div>
 
@@ -920,6 +925,14 @@
 
   <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">Who plays ToonTones</h3>
   <p style="margin:0;">Designers, photographers, and artists use it to sharpen color recall, while everyone else just enjoys a fast, satisfying brain game. Whether you call it a color memory game, a color recall test, or a toon-tone color find game, the goal is the same: get as close to the target shade as your eyes can manage.</p>
+
+  <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">SpongeBob color guide in other languages</h3>
+  <p style="margin:0;">
+    <a href="/es/characters/spongebob-color/" hreflang="es" lang="es">Español</a> ·
+    <a href="/fr/characters/spongebob-color/" hreflang="fr" lang="fr">Français</a> ·
+    <a href="/pt/characters/spongebob-color/" hreflang="pt" lang="pt">Português</a> ·
+    <a href="/ru/characters/spongebob-color/" hreflang="ru" lang="ru">Русский</a>
+  </p>
 
   <h3 style="font-size:1.1rem;font-weight:800;color:#fff;margin:24px 0 8px;">Featured around the web</h3>
   <p style="margin:0;">Toon Tone and ToonTones are now appearing in product directories, game listings, and community posts. See the curated <a href="/web-mentions/" title="ToonTones featured and press references" style="color:#00e5ff;">featured and press references</a>.</p>
@@ -1720,6 +1733,15 @@ ${generateChallengeLink()}`;
     if (stage === 'paused') resume();
     else play(entryMode);
   };
+
+  byId('homeLink').addEventListener('click', event => {
+    if (stage === 'intro' || location.search ||
+        event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // Use a separate navigation so Back can restore the game under the plain homepage URL.
+    location.assign('/?view=home');
+  });
+
   function renderPause(animate) {
     byId('btnStart').textContent = 'Resume game';
     byId('introModeNote').textContent = `Game paused at shade ${round + 1} of 5.`;
@@ -1741,6 +1763,14 @@ ${generateChallengeLink()}`;
   byId('btnAgain').onclick = () => play(runMode);
   byId('btnShare').onclick = shareResults;
   byId('btnChallenge').onclick = copyChallenge;
+  const supportLink = byId('supportLink');
+  const supportUrl = supportLink.getAttribute('href') || '';
+  const liveStripeLink = /^https:\/\/buy\.stripe\.com\/[a-z0-9]+\/?$/i.test(supportUrl);
+  const koFiProfile = /^https:\/\/ko-fi\.com\/[a-z0-9_-]+\/?$/i.test(supportUrl);
+  if (supportLink.dataset.liveCheckout === 'true' && (liveStripeLink || koFiProfile)) {
+    byId('resultSupport').hidden = false;
+    supportLink.addEventListener('click', () => trackAnalytics('support_link_click'));
+  }
   byId('btnPoster').onclick = () => {
     const request = ++shareRequest;
     clearShareFeedback();
